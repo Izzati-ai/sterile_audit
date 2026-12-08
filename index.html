@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-sensible=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1220" />
+<title>ISOLATE | GMP Cleanroom Audit Simulator (PIC/S Annex 1)</title>
+<meta name="description" content="A first-person multi-room sterile cleanroom game built around PIC/S Annex 1 GMP audit findings. Browser + mobile, sound included, downloadable PDF audit report." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2300e5ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300e5ff'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<div id="app">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ============ LOADING ============ -->
+  <div id="loading-screen" class="overlay">
+    <div class="loader-card">
+      <div class="loader-mark"><span></span><span></span><span></span></div>
+      <h1>ISOLATE</h1>
+      <p class="sub">Sterile Manufacturing Compliance Trainer</p>
+      <p class="std">PIC/S Annex 1 (2022) &middot; 21 CFR 211 &middot; FDA Aseptic Processing Guidance (2004)</p>
+      <div class="bar"><i id="load-bar"></i></div>
+      <p id="load-msg">Compiling cleanroom modules&hellip;</p>
+    </div>
+  </div>
+
+  <!-- ============ TITLE / BRIEFING ============ -->
+  <div id="title-screen" class="overlay hidden">
+    <div class="title-card">
+      <div class="title-top">
+        <div class="badge">ESTABLISHED 2026</div>
+        <h1>ISOLATE</h1>
+        <p class="tagline">Aseptic Facility Audit Simulator</p>
+      </div>
+
+      <div class="brief-grid">
+        <div class="brief">
+          <h3>Your Role</h3>
+          <p>You are the <strong>external GMP auditor</strong> contracted to inspect this sterile fill site. Walk the facility, test the pressure cascade, run the aseptic scenarios and close or escalate findings.</p>
+        </div>
+        <div class="brief">
+          <h3>The Facility</h3>
+          <p>A multi-room <strong>Grade D &rarr; C &rarr; B &rarr; A</strong> cascade with interlocked airlocks, plus a <strong>separate microbiology wing</strong> with its own air handling and a negative-pressure anteroom.</p>
+        </div>
+        <div class="brief">
+          <h3>Deliverable</h3>
+          <p>Complete the 10 audit missions, then download a <strong>PDF audit report</strong> with findings status, evidence, CAPA and the verified pressure cascade table.</p>
+        </div>
+      </div>
+
+      <div class="opt-grid">
+        <label class="field"><span>Site / facility name</span><input id="opt-site" type="text" value="Sterile Fill Site 04" maxlength="48" /></label>
+        <label class="field"><span>Auditor name</span><input id="opt-auditor" type="text" value="Lead GMP Auditor" maxlength="48" /></label>
+        <label class="field"><span>Audit ref.</span><input id="opt-ref" type="text" value="AUD-2026-014" maxlength="32" /></label>
+        <label class="field"><span>Client / operator</span><input id="opt-client" type="text" value="Customer Pharma Ltd." maxlength="48" /></label>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start" class="btn primary">Begin audit</button>
+        <button id="btn-howto" class="btn ghost">Controls</button>
+      </div>
+      <p class="foot">Tip: mobile users &mdash; hold the phone in landscape. Audio starts on first interaction.</p>
+    </div>
+  </div>
+
+  <!-- ============ HUD ============ -->
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="room-chip">
+        <span id="hud-grade" class="grade">D</span>
+        <div>
+          <strong id="hud-room">Gowning &amp; Entry</strong>
+          <small id="hud-sub">Grade D &middot; reference: unclassified</small>
+        </div>
+      </div>
+      <div class="dp-chip" id="hud-dp">
+        <span class="k">&#916;P</span>
+        <span id="hud-dp-val">+15</span><span class="u">Pa</span>
+        <span id="hud-dp-state" class="ok">HOLD</span>
+      </div>
+      <div class="pc-chip" id="hud-pc">
+        <span class="k">Particles</span>
+        <span id="hud-pc-val">0</span><span class="u">/m&sup3; &ge;0.5&micro;m</span>
+      </div>
+    </div>
+
+    <div class="hud-tr">
+      <div class="score-chip">
+        <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"></circle><circle cx="20" cy="20" r="16" id="score-arc"></circle></svg><b id="hud-score">0</b></div>
+        <div>
+          <small>Audit score</small>
+          <strong id="hud-grade-rank">Unrated</strong>
+        </div>
+      </div>
+      <div class="find-chip">
+        <span id="hud-findings">0/0</span><small>findings closed</small>
+      </div>
+      <div class="hud-buttons">
+        <button id="btn-missions" class="icon" title="Audit missions (M)">&#9776;</button>
+        <button id="btn-log" class="icon" title="Findings log (L)">&#9776;</button>
+        <button id="btn-audio" class="icon" title="Mute audio (N)">&#9834;</button>
+        <button id="btn-report" class="icon gold" title="Download PDF audit report (R)">PDF</button>
+        <button id="btn-help" class="icon" title="Controls (H)">?</button>
+      </div>
+    </div>
+
+    <div id="hud-mission" class="mission-panel hidden">
+      <header><span class="tag">MISSION</span><b id="mp-title">Title</b><button id="mp-close" class="x">&times;</button></header>
+      <p id="mp-desc">Description</p>
+      <ol id="mp-steps"></ol>
+      <div id="mp-feedback" class="feedback"></div>
+    </div>
+
+    <div id="hud-prompt" class="prompt hidden"><kbd>E</kbd><span id="prompt-text">Interact</span></div>
+    <div id="crosshair"></div>
+    <div id="toast-wrap"></div>
+    <div id="alarm-banner" class="hidden"></div>
+
+    <!-- mobile controls -->
+    <div id="touch-ui" class="hidden">
+      <div id="stick" class="stick"><div id="stick-knob" class="knob"></div></div>
+      <div class="touch-buttons">
+        <button id="tb-interact" class="tb round">E</button>
+        <button id="tb-mission" class="tb round accent">&#9733;</button>
+        <button id="tb-jump" class="tb round small" title="Controls">?</button>
+      </div>
+      <button id="tb-menu" class="tb menu">&#9776;</button>
+    </div>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+  <div id="modal-wrap" class="overlay hidden">
+    <div class="modal">
+      <header><b id="modal-title">Title</b><button id="modal-close" class="x">&times;</button></header>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="gauge-pop" class="gauge-pop hidden">
+    <header><b id="gp-title">Gauge</b><button id="gp-close" class="x">&times;</button></header>
+    <div id="gp-body"></div>
+  </div>
+</div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
