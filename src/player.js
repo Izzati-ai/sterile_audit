@@ -10,13 +10,13 @@ export class Player {
     this.scene = scene;
     this.pos = new THREE.Vector3(6, 0, 7.5);
     this.vel = new THREE.Vector3();
-    this.yaw = -Math.PI / 2; // face +x into the facility
-    this.pitch = -0.12;
+    this.yaw = -Math.PI / 2; // face +X into the facility
+    this.pitch = -0.14;
     this.keys = {};
     this.speed = 0;
     this.room = "garage";
     this.enabled = false;
-    this.thirdPerson = true; // Roblox/Lego style 3rd-person view by default (press V to toggle)
+    this.thirdPerson = true; // Roblox/Lego 3rd-person view (press V to toggle 1st-person)
     this.mouseSens = 0.0024;
     this.stickVec = { x: 0, y: 0 };
     this.locked = false;
@@ -27,6 +27,10 @@ export class Player {
     this.onKey = null;
     this.onLockChange = null;
 
+    this._fwdVec = new THREE.Vector3();
+    this._rightVec = new THREE.Vector3();
+    this._upVec = new THREE.Vector3(0, 1, 0);
+
     this._buildAvatar();
     this._bind();
   }
@@ -36,16 +40,16 @@ export class Player {
 
     const suitMat = new THREE.MeshStandardMaterial({ color: 0xeef5fc, roughness: 0.45, metalness: 0.05 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x2b7de9, roughness: 0.4, metalness: 0.1 });
-    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf5c842, roughness: 0.35, metalness: 0.05 }); // classic Lego/Roblox yellow
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xf5c842, roughness: 0.35, metalness: 0.05 });
     const visorMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.15, metalness: 0.6 });
     const bootMat = new THREE.MeshStandardMaterial({ color: 0xd9e4f0, roughness: 0.5, metalness: 0.05 });
 
-    // Torso (blocky Roblox/Lego proportions)
+    // Torso
     const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.58, 0.28), suitMat);
     torso.position.y = 0.96;
     this.avatar.add(torso);
 
-    // Cleanroom grade badge & zipper stripe on torso
+    // Zipper stripe & chest badge on front (-Z)
     const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.56, 0.29), trimMat);
     stripe.position.set(0, 0.96, 0);
     this.avatar.add(stripe);
@@ -54,14 +58,13 @@ export class Player {
     badge.position.set(0.14, 1.08, -0.145);
     this.avatar.add(badge);
 
-    // Head + Cleanroom Hood & Goggles
+    // Head + Cleanroom Hood & Goggles (front faces -Z, away from camera)
     this.headGroup = new THREE.Group();
     this.headGroup.position.y = 1.44;
 
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), skinMat);
     this.headGroup.add(head);
 
-    // Cleanroom hood covering back, top, and sides (leaving face opening at -Z)
     const hoodTop = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.10, 0.37), suitMat);
     hoodTop.position.y = 0.15;
     this.headGroup.add(hoodTop);
@@ -70,7 +73,6 @@ export class Player {
     hoodBack.position.set(0, 0.01, 0.07);
     this.headGroup.add(hoodBack);
 
-    // Sterile mask & protective goggles on front (-Z)
     const mask = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.04), trimMat);
     mask.position.set(0, -0.08, -0.175);
     this.headGroup.add(mask);
@@ -81,7 +83,7 @@ export class Player {
 
     this.avatar.add(this.headGroup);
 
-    // Articulated Left & Right Arms (pivoted at shoulder)
+    // Left & Right Arms
     this.leftArm = new THREE.Group();
     this.leftArm.position.set(-0.36, 1.22, 0);
     const lArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.54, 0.20), suitMat);
@@ -100,7 +102,7 @@ export class Player {
     this.rightArm.add(rArmMesh, rGlove);
     this.avatar.add(this.rightArm);
 
-    // Articulated Left & Right Legs (pivoted at hip)
+    // Left & Right Legs
     this.leftLeg = new THREE.Group();
     this.leftLeg.position.set(-0.14, 0.66, 0);
     const lLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.24), suitMat);
@@ -219,6 +221,29 @@ export class Player {
 
   // ---- movement ------------------------------------------------
   update(dt, colliders) {
+    // 1. Update camera orientation first so getWorldDirection() is 100% exact
+    this.cam.rotation.order = "YXZ";
+    this.cam.rotation.y = this.yaw;
+    this.cam.rotation.x = this.pitch;
+    this.cam.rotation.z = 0;
+    this.cam.updateMatrixWorld();
+
+    // 2. Extract exact horizontal Forward and Right vectors directly from the camera
+    this.cam.getWorldDirection(this._fwdVec);
+    this._fwdVec.y = 0;
+    if (this._fwdVec.lengthSq() > 0.0001) {
+      this._fwdVec.normalize();
+    } else {
+      this._fwdVec.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+    }
+    this._rightVec.crossVectors(this._fwdVec, this._upVec).normalize();
+
+    const fwdX = this._fwdVec.x;
+    const fwdZ = this._fwdVec.z;
+    const rightX = this._rightVec.x;
+    const rightZ = this._rightVec.z;
+
+    // 3. Read movement inputs (W = +1 forward, S = -1 backward, A = -1 left, D = +1 right)
     const k = this.keys;
     let f = 0, s = 0;
     if (k.KeyW || k.ArrowUp) f += 1;
@@ -237,13 +262,6 @@ export class Player {
       f /= len;
       s /= len;
     }
-
-    // Correct Three.js right-handed basis vectors:
-    // Forward = (-sin(yaw), 0, -cos(yaw)), Right = (cos(yaw), 0, -sin(yaw))
-    const sin = Math.sin(this.yaw);
-    const cos = Math.cos(this.yaw);
-    const fwdX = -sin, fwdZ = -cos;
-    const rightX = cos, rightZ = -sin;
 
     const wantX = (fwdX * f + rightX * s) * base;
     const wantZ = (fwdZ * f + rightZ * s) * base;
@@ -265,7 +283,7 @@ export class Player {
     this.pos.z = nz2;
     this.speed = Math.sqrt(this.vel.x * this.vel.x + this.vel.z * this.vel.z);
 
-    // Update Roblox/Lego avatar position, orientation, and limb swing
+    // 4. Update Roblox/Lego avatar position, facing direction, and limb swing
     this.bob += this.speed * dt * 3.2;
     const swing = this.speed > 0.15 ? Math.sin(this.bob) * Math.min(this.speed * 0.22, 0.75) : 0;
     const bounce = this.speed > 0.15 ? Math.abs(Math.cos(this.bob)) * 0.035 : 0;
@@ -273,7 +291,8 @@ export class Player {
     if (this.avatar) {
       this.avatar.visible = this.thirdPerson;
       this.avatar.position.set(this.pos.x, bounce, this.pos.z);
-      this.avatar.rotation.y = this.yaw;
+      // Align avatar's -Z front with the camera's forward vector
+      this.avatar.rotation.y = Math.atan2(-fwdX, -fwdZ);
       this.leftLeg.rotation.x = swing;
       this.rightLeg.rotation.x = -swing;
       this.leftArm.rotation.x = -swing * 0.85;
@@ -281,14 +300,13 @@ export class Player {
       this.headGroup.rotation.x = this.pitch * 0.45;
     }
 
-    // Camera positioning (3rd-person over-shoulder with wall-clip check, or 1st-person)
+    // 5. Position camera behind player (3rd-person) or at eye level (1st-person)
     if (this.thirdPerson) {
       const targetDist = 2.35;
       const shoulderOffset = 0.35;
       const eyeHeight = 1.62;
       let camDist = targetDist;
 
-      // Step backward along camera ray to prevent clipping through cleanroom walls
       for (let step = 0.25; step <= targetDist; step += 0.2) {
         const testX = this.pos.x - fwdX * step + rightX * (shoulderOffset * (step / targetDist));
         const testZ = this.pos.z - fwdZ * step + rightZ * (shoulderOffset * (step / targetDist));
@@ -303,17 +321,9 @@ export class Player {
       const cy = Math.min(2.7, Math.max(0.55, eyeHeight - Math.sin(this.pitch) * camDist * 0.65));
 
       this.cam.position.set(cx, cy, cz);
-      this.cam.rotation.order = "YXZ";
-      this.cam.rotation.y = this.yaw;
-      this.cam.rotation.x = this.pitch;
-      this.cam.rotation.z = 0;
     } else {
       const bobY = Math.sin(this.bob) * Math.min(this.speed, 4) * 0.02;
       this.cam.position.set(this.pos.x, 1.68 + bobY, this.pos.z);
-      this.cam.rotation.order = "YXZ";
-      this.cam.rotation.y = this.yaw;
-      this.cam.rotation.x = this.pitch;
-      this.cam.rotation.z = 0;
     }
   }
 
@@ -344,18 +354,9 @@ export class Player {
   }
 
   forward() {
-    return new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
-  }
-}
-      if (m === dxL) { x = b.x0 - r; hitX = true; }
-      else if (m === dxR) { x = b.x1 + r; hitX = true; }
-      else if (m === dzL) { z = b.z0 - r; hitZ = true; }
-      else { z = b.z1 + r; hitZ = true; }
-    }
-    return { x: x, z: z, hitX: hitX, hitZ: hitZ };
-  }
-
-  forward() {
+    this.cam.getWorldDirection(this._fwdVec);
+    this._fwdVec.y = 0;
+    if (this._fwdVec.lengthSq() > 0.0001) return this._fwdVec.clone().normalize();
     return new THREE.Vector3(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
   }
 }
