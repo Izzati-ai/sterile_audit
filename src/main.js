@@ -626,9 +626,9 @@ $("btn-help").addEventListener("click", function () { closePointer(); showContro
 $("btn-log").addEventListener("click", function () { closePointer(); showFindingsLog(); });
 $("btn-missions").addEventListener("click", function () { closePointer(); showMissionList(); });
 $("btn-report").addEventListener("click", function () { closePointer(); doDownload(); });
-$("modal-close").addEventListener("click", function () { ui.closeModal(); });
-$("gp-close").addEventListener("click", function () { ui.hideGauge(); });
-$("mp-close").addEventListener("click", function () { ui.closeMission(); });
+$("modal-close").addEventListener("click", function () { ui.closeModal(); openPointer(); });
+$("gp-close").addEventListener("click", function () { ui.hideGauge(); openPointer(); });
+$("mp-close").addEventListener("click", function () { ui.closeMission(); openPointer(); });
 $("btn-audio").addEventListener("click", function () {
   sound.setMuted(!sound.muted);
   $("btn-audio").innerHTML = sound.muted ? "&#128263;" : "&#9834;";
