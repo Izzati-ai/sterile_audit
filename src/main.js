@@ -320,10 +320,11 @@ function completeStep(step) {
     } else {
       setTimeout(function () { showCloseout(); }, 1200);
     }
-  } else {
+} else {
     const ns = currentStep();
     ui.feedback("good", "<b>Step complete.</b><br><span style='color:#8aa0bd'>Next: " + ns.label + "</span>");
   }
+  openPointer();
   updateScoreUI();
 }
 
