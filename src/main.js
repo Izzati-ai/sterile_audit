@@ -601,6 +601,36 @@ function doDownload() {
   else ui.toast("PDF library failed to load - check the vendor folder", "bad");
 }
 
+function confirmExit() {
+  closePointer();
+  player.enabled = false;
+  let h = "<p class='modal-note'>Anda sedang dalam sesi audit (<b>" + state.closed.size + "/" + FINDINGS.length +
+    "</b> temuan ditutup &middot; skor <b>" + Math.round(state.score) + "/" + maxScore + "</b>).</p>" +
+    "<p class='modal-note'>Pilih tindakan sebelum keluar dari simulasi:</p>" +
+    "<button id='btn-exit-report' class='btn primary' style='width:100%'>1. Unduh Laporan PDF &amp; Kembali ke Menu Utama</button>" +
+    "<button id='btn-exit-menu' class='btn' style='width:100%;margin-top:8px'>2. Keluar ke Menu Utama (Reset Sesi)</button>" +
+    "<button id='btn-exit-close' class='btn' style='width:100%;margin-top:8px;background:#7f1d1d;border-color:#ef4444;color:#fecaca'>3. Tutup Tab / Keluar Aplikasi</button>" +
+    "<button id='btn-exit-cancel' class='btn' style='width:100%;margin-top:8px'>Batal (Lanjutkan Audit)</button>";
+  ui.openModal("Keluar dari Simulasi Audit", h);
+
+  $("btn-exit-report").addEventListener("click", function () {
+    doDownload();
+    setTimeout(function () { window.location.reload(); }, 600);
+  });
+  $("btn-exit-menu").addEventListener("click", function () {
+    window.location.reload();
+  });
+  $("btn-exit-close").addEventListener("click", function () {
+    window.close();
+    // Jika browser memblokir window.close(), arahkan kembali ke menu utama
+    setTimeout(function () { window.location.reload(); }, 250);
+  });
+  $("btn-exit-cancel").addEventListener("click", function () {
+    ui.closeModal();
+    openPointer();
+  });
+}
+
 // ------------------------------------------------------------------
 //  wiring
 // ------------------------------------------------------------------
