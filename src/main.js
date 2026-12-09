@@ -548,6 +548,7 @@ function showControls() {
     "<div><b>H</b>This help</div>" +
     "<div><b>Esc</b>Release the mouse / close panels</div>" +
     "<div><b>Touch</b>Left stick to move, drag the right side to look, tap E to interact</div>" +
+    "<div><b>Q</b>Exit / keluar dari game</div>" +
     "</div>" +
     "<p class='modal-note' style='margin-top:14px'>Doors are interlocked: both doors of an airlock can never be open at the same time. Opening a door between grades drops the differential pressure, and contamination travels from the lower-pressure room to the higher-pressure room - so an open door into Grade A pushes particles into Grade A. Keep the cascade above 10 Pa, clear the smoke study at rest and in operation, and close the findings with evidence.</p>");
 }
@@ -663,6 +664,8 @@ $("btn-audio").addEventListener("click", function () {
   sound.setMuted(!sound.muted);
   $("btn-audio").innerHTML = sound.muted ? "&#128263;" : "&#9834;";
   $("btn-audio").style.color = sound.muted ? "#ff5d6c" : "";
+$("btn-exit").addEventListener("click", function () {
+  confirmExit();
 });
 
 player.onKey = function (code) {
@@ -673,6 +676,7 @@ player.onKey = function (code) {
   else if (code === "KeyR") { closePointer(); doDownload(); }
   else if (code === "KeyN") { $("btn-audio").click(); }
   else if (code === "KeyH") { closePointer(); showControls(); }
+  else if (code === "KeyQ") { confirmExit(); }
   else if (code === "Escape") { ui.closeModal(); ui.hideGauge(); }
 };
 
