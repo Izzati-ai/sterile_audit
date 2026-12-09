@@ -240,7 +240,7 @@ const ACTIONS = {
 // ------------------------------------------------------------------
 //  mission engine
 // ------------------------------------------------------------------
-function openPointer() { if (document.pointerLockElement !== canvas && canvas.requestPointerLock) canvas.requestPointerLock(); }
+function openPointer() { player.requestLock(); }
 function closePointer() { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); }
 
 function startMissionPanel() {
