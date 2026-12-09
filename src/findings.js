@@ -1,108 +1,63 @@
 // ============================================================
-//  findings.js - The complete PIC/S Annex 1 inspection-findings
-//  dataset that drives the game. Row format:
-//  [id, sectionKey, severity, shortTitle, fullText, missionId]
+//  findings.js - Focused Critical & Major PIC/S PE 009-17
+//  Annex 1 (25 Aug 2023) inspection findings dataset.
 // ============================================================
 
 export const SECTIONS = [
-  { key: "ccs",       ref: "Annex 1 \u00a72-3",  title: "Contamination Control Strategy & PQS" },
-  { key: "premises",  ref: "Annex 1 \u00a74",     title: "Premises" },
-  { key: "equipment", ref: "Annex 1 \u00a75",     title: "Equipment" },
-  { key: "utilities", ref: "Annex 1 \u00a76",     title: "Utilities" },
-  { key: "personnel", ref: "Annex 1 \u00a77",     title: "Personnel" },
-  { key: "production",ref: "Annex 1 \u00a78",     title: "Production & Specific Technologies" },
-  { key: "em",        ref: "Annex 1 \u00a79",     title: "Environmental & Process Monitoring" },
-  { key: "qc",        ref: "Annex 1 \u00a710",    title: "Quality Control" },
-  { key: "cross",     ref: "Cross-cutting",       title: "Cross-Cutting Issues" }
+  { key: "ccs",        ref: "Annex 1 \u00a72-3",  title: "Contamination Control Strategy & PQS" },
+  { key: "premises",   ref: "Annex 1 \u00a74",    title: "Premises & Barrier Technologies" },
+  { key: "equipment",  ref: "Annex 1 \u00a75",    title: "Equipment & Glove Integrity" },
+  { key: "utilities",  ref: "Annex 1 \u00a76",    title: "Utilities (WFI, Steam & Gases)" },
+  { key: "personnel",  ref: "Annex 1 \u00a77",    title: "Personnel & Aseptic Qualification" },
+  { key: "production", ref: "Annex 1 \u00a78",    title: "Production, Filtration & APS" },
+  { key: "em",         ref: "Annex 1 \u00a79",    title: "Environmental Monitoring & APS Execution" },
+  { key: "qc",         ref: "Annex 1 \u00a710",   title: "Quality Control & Data Integrity" }
 ];
 
 const R = [
-// ---- 1. CCS & PQS ----
-["F-001","ccs","critical","No site-wide CCS","No site-wide Contamination Control Strategy, or one that is a document index rather than a risk-based, holistic strategy.","m1"],
-["F-002","ccs","major","CCS does not cover all 16 elements","The CCS does not cover all 16 elements: design, premises, equipment, personnel, utilities, raw materials, containers, supplier management, outsourced activities, process risk, preventive maintenance, cleaning and disinfection, monitoring, prevention mechanisms, continual improvement, and so on.","m1"],
-["F-003","ccs","major","CCS not reviewed or linked to deviations","The CCS is not reviewed periodically and is not linked to deviations, trends or changes.","m1"],
-["F-004","ccs","major","QRM not applied to aseptic process design","QRM is not applied to aseptic process design. FMEA or HACCP is superficial, with no residual risk justification.","m1"],
-["F-005","ccs","major","Weak senior management oversight","Senior management shows weak oversight of sterility assurance, and there is no escalation of repeated excursions.","m1"],
-["F-006","ccs","critical","Deviations closed as human error","Deviations are closed with \u201chuman error\u201d and no systemic root cause.","m1"],
-["F-007","ccs","major","Contractors outside CCS","Contract manufacturers and testing labs are not covered by quality agreements, or the CCS does not extend to them.","m1"],
-// ---- 2. Premises ----
-["F-008","premises","critical","Flows and airlock design","Cleanroom layout, flows (personnel, materials, waste) and airlock design do not prevent cross-contamination.","m2"],
-["F-009","premises","critical","Pressure differentials not held","Pressure differentials below 10-15 Pa between adjacent grades are not maintained, alarmed or investigated.","m2"],
-["F-010","premises","major","Missing or inadequate smoke study","There is no smoke (airflow visualisation) study at rest and in operation, or the studies are not video-recorded or are inadequate.","m3"],
-["F-011","premises","critical","Grade A airflow disrupted","Grade A unidirectional airflow is disrupted by operator movement or equipment placement.","m3"],
-["F-012","premises","major","Changing rooms poorly designed","Changing rooms are poorly designed: no step-over benches, no separate stages, or a final changing room not matching the grade.","m3"],
-["F-013","premises","critical","Airlocks not interlocked","Interlocked airlocks are absent or bypassed.","m2"],
-["F-014","premises","major","Surface finishes and penetrations","Surface finishes are cracked, with unsealed penetrations, ledges, or exposed wood or paper.","m3"],
-["F-015","premises","major","HVAC recovery not demonstrated","HVAC design does not support recovery time (a 15-20 minute recovery is not demonstrated).","m3"],
-["F-016","premises","major","Sinks and drains in critical areas","Sinks and drains are present in Grade A/B areas, or are poorly designed or maintained in Grade C/D.","m3"],
-// ---- 3. Equipment ----
-["F-017","equipment","major","Equipment not cleanable / sterilisable","Equipment is not designed for cleanability or sterilisability, with dead legs, poor drainability and difficult-to-clean parts.","m4"],
-["F-018","equipment","major","PM not risk-based, Grade A/B uncontrolled","Preventive maintenance is not risk-based, and maintenance activities in Grade A/B are not controlled.","m4"],
-["F-019","equipment","critical","No glove integrity testing","There is no leak testing or integrity testing of isolator gloves or sleeves, or the frequency is not justified.","m4"],
-["F-020","equipment","major","Poor glove management","Glove management is poor: visual checks are missing, there is no replacement schedule, and there is no trending of glove failures.","m4"],
-["F-021","equipment","critical","VHP decontamination not validated","RABS or isolator decontamination (VHP) cycles are not validated, and residual levels are not measured.","m4"],
-["F-022","equipment","major","Inadequate data integrity controls on systems","Automated systems and control software have inadequate data integrity controls.","m4"],
-// ---- 4.Utilities ----
-["F-023","utilities","critical","WFI design / validation deficient","Water for injection systems have deficient design, validation or monitoring: no continuous loop temperature monitoring, endotoxin or TOC trends ignored, sanitisation not validated.","m5"],
-["F-024","utilities","major","Clean steam not tested","Clean steam condensate is not tested for endotoxin or non-condensable gases.","m5"],
-["F-025","utilities","major","Compressed gases / nitrogen uncontrolled","Compressed gases and nitrogen that contact product are not filtered, monitored for particles or viable counts, or tested at the point of use.","m5"],
-["F-026","utilities","major","Vacuum / cooling cross-contamination risk","Vacuum and cooling systems create a risk of cross-contamination, for example through leaking heat exchangers or autoclave jackets.","m5"],
-// ---- 5. Personnel ----
-["F-027","personnel","critical","Gowning qualification missing","Aseptic gowning qualification is missing, expired or inadequate. Operators have no documented media fill participation or gowning assessments.","m6"],
-["F-028","personnel","major","No ongoing practical training","There is no ongoing practical training in aseptic technique, contamination risk or microbiology.","m6"],
-["F-029","personnel","critical","Poor cleanroom behaviour","Poor behaviour is observed in cleanrooms: rapid movement, reaching over open product, talking, or improper gowning.","m6"],
-["F-030","personnel","major","Illness reporting policy absent","Personnel with health conditions or infections are not excluded, and there is no policy on illness reporting.","m6"],
-["F-031","personnel","critical","Staff movement not controlled","Staff move between areas, for example from Grade D to A/B or from animal or microbiology labs to cleanrooms, without adequate controls.","m6"],
-["F-032","personnel","major","Contractors not qualified","Contractors and engineers entering cleanrooms are not trained or qualified.","m6"],
-["F-033","personnel","major","Gown reuse / laundry not validated","Gown reuse and laundry are not validated, including the number of cycles and the sterilisation method.","m6"],
-// ---- 6. Production ----
-["F-034","production","major","Sterilisation cycles not validated","Cycles are not validated, with no heat distribution or penetration studies or biological indicators (BIs).","m7"],
-["F-035","production","major","Load patterns not qualified","Load patterns are not defined or not qualified.","m7"],
-["F-036","production","major","Autoclave leak / air tests missing","Autoclave leak or air tests are missing.","m7"],
-["F-037","production","critical","Media fill not worst-case","Media fills do not represent the worst-case process: duration, interventions, line speeds, fill volumes, stoppers and shifts are not covered.","m7"],
-["F-038","production","critical","Interventions not categorised","Interventions are not categorised, and \u201ccorrective\u201d interventions are not simulated.","m7"],
-["F-039","production","major","Media fill qualification frequency","Initial qualification is not three consecutive successful runs, or the revalidation frequency is not appropriate (at least semi-annual per line).","m7"],
-["F-040","production","critical","Growth positives not identified","Growth-positive units are not identified to species level, and there is no root cause analysis.","m7"],
-["F-041","production","major","Incubation not justified","Incubation conditions are not justified, or inspection by trained staff is weak.","m7"],
-["F-042","production","major","Media not growth-promotion tested","Media is not growth-promotion tested, including with environmental isolates.","m7"],
-["F-043","production","critical","No PUPSIT","There is no pre-use post-sterilisation integrity test (PUPSIT) for sterilising filters, and no documented risk assessment if PUPSIT is not performed.","m8"],
-["F-044","production","major","Filter validation not product-specific","Filter validation is not product-specific, with no bacterial retention study, extractables and leachables assessment, or compatibility.","m8"],
-["F-045","production","critical","Post-use integrity test missing","The post-use integrity test is missing or failures are not investigated.","m8"],
-["F-046","production","critical","Bioburden not controlled","Bioburden before filtration is not controlled, with limits above 10 CFU/100 mL.","m8"],
-["F-047","production","major","Hold times not validated","Hold times are not validated.","m8"],
-["F-048","production","major","Partially stoppered vials unprotected","Partially stoppered vials are not protected in Grade A during transfer.","m7"],
-["F-049","production","major","Freeze dryer integrity untested","Freeze dryer integrity and leak rate are not tested, and there is no sterilisation of the chamber.","m7"],
-["F-050","production","critical","RABS doors opened during processing","RABS doors are opened during processing without qualified decontamination or a risk assessment.","m4"],
-["F-051","production","critical","Isolator BI decontamination efficacy","Isolator bio-decontamination efficacy is not demonstrated with biological indicators in worst-case locations.","m4"],
-["F-052","production","major","Transfer through RTP not validated","Material transfer through RTPs or transfer ports is not validated.","m8"],
-["F-053","production","major","BFS particulate / extrusion air","BFS particulates and extrusion air quality are not monitored, and the equipment is poorly qualified.","m8"],
-["F-054","production","major","SUS integrity and supply chain","Single-use systems have no integrity testing, and there is no supply chain or extractables assessment.","m8"],
-["F-055","production","major","Containers not depyrogenated","Containers, closures and components are not depyrogenated or sterilised with validated processes.","m8"],
-["F-056","production","critical","Capping not under Grade A","Capping is not done in Grade A or under a grade A air supply, or the capped vials are not tested for crimp quality.","m8"],
-["F-057","production","major","No CCIT in stability studies","There is no container closure integrity testing (CCIT) as part of stability or shelf-life studies. Dye ingress or microbial challenge is the only method used.","m8"],
-// ---- 7. EM ----
-["F-058","em","critical","Limits not statistically derived","Alert and action limits are not statistically derived, or do not meet Annex 1 limits.","m9"],
-["F-059","em","critical","Grade A continuous monitoring absent","Grade A continuous particle monitoring is not in place or not representative. Sample locations are not risk-based, and sample tubing is too long or has too many bends.","m9"],
-["F-060","em","critical","Viable monitoring inadequate in Grade A","Viable monitoring is inadequate in Grade A, with no settle plates, contact plates, finger dabs or active air sampling at critical locations.","m9"],
-["F-061","em","critical","Grade A/B excursions not investigated","Excursions in Grade A or B are not investigated to a satisfactory root cause, and there is no species identification.","m9"],
-["F-062","em","major","Trending retrospective only","Trending is retrospective only, with no cross-correlation to personnel, interventions, equipment or batch outcomes.","m9"],
-["F-063","em","major","Identification only at action level","Microbial identification is performed only for action-level excursions, with no in-house library or genotypic methods where needed.","m9"],
-["F-064","em","major","Isolates not used for efficacy testing","Isolates are not used in disinfectant efficacy testing or media growth promotion.","m9"],
-["F-065","em","major","Disinfectant rotation / sporicidal","Disinfectants are not rotated or sporicidal agents not used. Disinfection efficacy has not been demonstrated on surfaces, with no contact time or in-use expiry validation.","m9"],
-["F-066","em","major","Rapid methods not validated","Rapid microbiological methods have not been validated or compared to the compendial method.","m9"],
-// ---- 8. QC ----
-["F-067","qc","critical","Sterility samples not representative","Sterility test samples are not representative, for example not taken from the end of the filling run.","m9"],
-["F-068","qc","major","Sterility testing not in Grade A isolator","Sterility testing is not performed in a Grade A isolator or equivalent, and positive tests are invalidated without clear justification.","m9"],
-["F-069","qc","major","Endotoxin / particulate methods not validated","Bacterial endotoxin and particulate testing methods are inadequately validated, including interference or hold time.","m9"],
-["F-070","qc","critical","Batch release ignores EM/APS","Batch release relies on negative sterility results without considering EM or APS data.","m9"],
-["F-071","qc","critical","Unvalidated parametric release","Parametric release is attempted without a validated sterilisation process and strong supporting data.","m10"],
-["F-072","qc","major","Visual inspection not qualified","Visual inspection of containers is not qualified, with an inadequate defect library and operator qualification.","m10"],
-// ---- 9. Cross-cutting ----
-["F-073","cross","critical","Data integrity gaps","Uncontrolled spreadsheets, shared logins, missing audit trails or backdated entries in EM, sterilisation and media fill records.","m10"],
-["F-074","cross","major","Change control omits sterility impact","Change control does not assess the impact on sterility assurance, validation status or the CCS.","m10"],
-["F-075","cross","critical","Weak investigations and ineffective CAPA","Investigation quality is weak: CAPA is ineffective, deviations recur, and OOS or OOT results are not escalated.","m10"],
-["F-076","cross","major","Supplier qualification incomplete","Supplier qualification does not cover sterile components such as stoppers, filters and gloves, and there is no audit of critical suppliers.","m10"],
-["F-077","cross","major","APQR lacks sterility trending","Annual product quality reviews do not include sterility assurance trending.","m10"]
+  // ---- M1: CCS & PQS ----
+  ["F-001", "ccs", "critical", "Fragmented CCS omitting core control elements", "The site Contamination Control Strategy (§2.3–2.5) is an unreviewed 2019 document index lacking holistic risk evaluation across the 16 required CCS elements and linkage to ongoing trends and deviations.", "m1"],
+  ["F-002", "ccs", "critical", "Non-conformities closed as 'human error' without batch impact assessment", "Environmental excursions and sterility deviations (§3.1.iii, §3.2) are closed as isolated operator error without root-cause analysis or documented justification for excluding other batches.", "m1"],
+
+  // ---- M2: Pressure Cascade & Airlocks ----
+  ["F-003", "premises", "critical", "Interlocked airlocks bypassed with bidirectional waste/material flow", "Airlocks leading to Grade B (§4.12–4.13) lack effective door interlocking and time-delay segregation, allowing simultaneous door opening and reverse waste transit through gowning routes.", "m2"],
+  ["F-004", "premises", "critical", "Differential pressure cascade below 10 Pa without alarm escalation", "Adjacent cleanroom grades (§4.14, §4.16) exhibit pressure differentials below the 10 Pa minimum guidance value due to unmaintained AHU filtration, with critical low-pressure alarms overridden without assessment.", "m2"],
+
+  // ---- M3: Grade A Airflow & Premises ----
+  ["F-005", "premises", "critical", "Grade A unidirectional airflow obstructed & first-air protection compromised", "Equipment placement inside the Grade A critical zone (§4.4, §4.15, §4.30) disrupts unidirectional airflow (0.36–0.54 m/s), and airflow visualisation studies fail to demonstrate absence of lower-grade ingress in operation.", "m3"],
+  ["F-006", "premises", "major", "Clean-up recovery time exceeds 20 min & prohibited drains present", "Cleanroom recovery from operational to 'at rest' state (§4.29.iii, §4.32) exceeds the <20-minute guidance value, and unsealed surface penetrations/drains (§4.5, §4.9) compromise cleanability.", "m3"],
+
+  // ---- M4: Isolator / RABS & Bio-Decontamination ----
+  ["F-007", "equipment", "critical", "Isolator glove integrity testing deficient & failed gloves not trended", "Isolator/RABS gloves (§4.21) lack validated physical leak testing at the beginning and end of each batch/campaign, with pressure-decay failures not quarantined or trended.", "m4"],
+  ["F-008", "equipment", "critical", "Isolator VHP bio-decontamination unvalidated & RABS door opened mid-fill", "Automated sporicidal bio-decontamination (§4.22.i) lacks biological indicator validation in worst-case locations, and RABS doors (§4.18, §8.16) were opened during processing without qualified re-decontamination.", "m4"],
+
+  // ---- M5: Utilities (WFI, Pure Steam & Gases) ----
+  ["F-009", "utilities", "critical", "WFI distribution lacks continuous monitoring & turbulent flow verification", "The WFI loop (§6.9–6.10, §6.15) lacks continuous temperature (>70 °C), TOC, and conductivity monitoring, and dead legs (>3D) with unreviewed endotoxin trends risk biofilm formation.", "m5"],
+  ["F-010", "utilities", "major", "Pure steam quality & point-of-use 0.22 µm gas filtration uncontrolled", "Pure steam condensate (§6.17) is not tested for non-condensable gases, dryness fraction, and superheat, and product-contact nitrogen (§6.19) lacks point-of-use 0.22 µm sterilising filtration and post-use integrity testing.", "m5"],
+
+  // ---- M6: Personnel Qualification & Behaviour ----
+  ["F-011", "personnel", "critical", "Operators entering Grade A/B without gowning qualification or APS", "Personnel perform unsupervised Grade B/A interventions (§7.4–7.6) without annual visual/microbial gowning requalification or participation in a successful Aseptic Process Simulation.", "m6"],
+  ["F-012", "personnel", "critical", "First-air obstruction & uncontrolled cross-area staff movement", "Operators reach across open exposed vials in Grade A (§7.18) and transit directly from microbiology/unclassified areas into Grade B (§7.8) without validated decontamination and gowning controls.", "m6"],
+
+  // ---- M7: Aseptic Interventions, Media Fill & Sterilisation ----
+  ["F-013", "production", "critical", "Unqualified corrective interventions & non-worst-case APS design", "Corrective interventions during aseptic filling (§8.16, §9.34, §9.36) are executed without line clearance/sanitisation, and APS runs fail to simulate worst-case duration, shift changes, and container sizes.", "m7"],
+  ["F-014", "production", "critical", "APS contaminated unit not investigated to species level or quarantined", "A contaminated APS unit (§9.46) was not identified to species level, nor were subsequent batches quarantined pending 3 consecutive successful repeat APS runs.", "m7"],
+  ["F-015", "production", "major", "Autoclave load patterns & freeze-dryer chamber integrity unvalidated", "Porous/hard-good autoclave cycles (§8.38, §8.60–8.61) lack daily air-removal/weekly leak tests, and the lyophilizer chamber (§8.123–8.124) lacks pre-cycle leak-rate verification and Grade A vial transfer protection (§8.126).", "m7"],
+
+  // ---- M8: Sterilising Filtration & Container Closure ----
+  ["F-016", "production", "critical", "Omission of PUPSIT without risk assessment & pre-filtration bioburden breach", "Sterilising-grade 0.22 µm filters (§8.87, §8.93) are used without Pre-Use Post-Sterilisation Integrity Testing (PUPSIT) or a documented supply-chain/process risk assessment, and bulk bioburden exceeds validated limits.", "m8"],
+  ["F-017", "production", "critical", "Aseptic vial capping outside Grade A protection without stopper-height detection", "Stoppered vials leaving the aseptic zone (§8.27–8.28) are crimped under Grade C air without Grade A air supply protection or automated missing/displaced stopper rejection.", "m8"],
+  ["F-018", "production", "major", "Fusion-sealed containers & SUS lack 100% integrity testing and E&L assessment", "Small-volume fusion-sealed containers ≤100 mL (§8.22) rely on visual inspection instead of 100% validated integrity testing, and Single-Use Systems (§8.132, §8.136) lack extractables/leachables evaluation.", "m8"],
+
+  // ---- M9: Environmental Monitoring & Sterility Testing ----
+  ["F-019", "em", "critical", "Grade A continuous particle counter non-representative (tubing >1 m)", "Continuous ≥0.5/≥5.0 µm particle monitoring in Grade A (§5.9, §9.17) uses >1 m tubing with multiple bends away from the point of fill, failing to capture transient intervention excursions.", "m9"],
+  ["F-020", "em", "critical", "Grade A/B microbial excursions not identified to species level", "Viable action-limit excursions and Grade A growth (§9.30–9.31) are not identified to species level to trace contamination sources, and sporicidal rotation (§4.33) is unvalidated.", "m9"],
+  ["F-021", "qc", "critical", "Batch certification relies solely on finished-product sterility test", "Batches are certified for release based solely on a negative finished-product sterility test (§2.7, §3.1.vii, §10.5, §10.10) while ignoring adverse Grade A/B EM trends and unrepresentative end-of-batch sampling (§10.6).", "m9"],
+
+  // ---- M10: Data Integrity, Change Control & Close-Out ----
+  ["F-022", "qc", "critical", "eLIMS audit trail disabled & backdated EM/sterilisation records", "Electronic systems controlling EM and sterilisation cycles (§5.2, §8.50, §10.10) allow shared logins, disabled audit trails, and unattributed 02:11 AM record edits.", "m10"],
+  ["F-023", "qc", "critical", "Parametric release implemented without validated F0/bioburden controls", "Parametric release (§8.54, §10.4) is applied without per-batch pre-sterilisation bioburden testing of worst-case locations or validated cycle redundancy.", "m10"],
+  ["F-024", "ccs", "major", "Change control & APQR omit sterility assurance and CCS impact review", "Facility layout modifications (§2.6, §4.32) are approved without sterility assurance impact assessment or periodic CCS management review (§2.3).", "m10"]
 ];
 
 export const FINDINGS = R.map(function (r) {
@@ -121,6 +76,9 @@ export const MISSION_TITLES = {
   m9: "Environmental monitoring and quality control",
   m10: "Data integrity, CAPA and close-out"
 };
+
+export function findingsByMission(m) { return FINDINGS.filter(function (f) { return f.mission === m; }); }
+export function sectionOf(f) { return SECTIONS.filter(function (s) { return s.key === f.sec; })[0]; }
 
 export function findingsByMission(m) { return FINDINGS.filter(function (f) { return f.mission === m; }); }
 export function sectionOf(f) { return SECTIONS.filter(function (s) { return s.key === f.sec; })[0]; }
