@@ -71,6 +71,7 @@ const staticColliders = computeColliders();
 
 const sim = new Sim(doors);
 const player = new Player(camera, canvas, scene);
+player.attachToScene(scene);
 const sound = new Sound();
 const ui = new UI();
 
