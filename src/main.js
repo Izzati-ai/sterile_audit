@@ -70,7 +70,7 @@ function computeColliders() {
 const staticColliders = computeColliders();
 
 const sim = new Sim(doors);
-const player = new Player(camera, canvas);
+const player = new Player(camera, canvas, scene);
 const sound = new Sound();
 const ui = new UI();
 
@@ -611,6 +611,7 @@ $("btn-start").addEventListener("click", function () {
   $("hud").classList.remove("hidden");
   if (isTouch) $("touch-ui").classList.remove("hidden");
   state.started = true;
+  player.enabled = true;
   sound.init(); sound.resume();
   updateScoreUI();
   startMissionPanel();
