@@ -1,593 +1,291 @@
 // ============================================================
-//  missions.js - the 10 playable audit missions.
-//  Every step maps to a physical station in the facility.
-//  Step types: "quiz" (questions), "event" (timed scenario),
-//  "act" (a state-changing action followed by a quiz).
+//  missions.js - Streamlined Critical & Major PIC/S PE 009-17
+//  Annex 1 (25 Aug 2023) audit missions with harder distractors.
 // ============================================================
 
 export const MISSIONS = [
 {
   id: "m1", title: "CCS & QRM integrity review", anchor: "garage",
-  desc: "Section 2-3. Review the site's Contamination Control Strategy and quality risk framework in the gowning room. Expect a document index rather than a risk-based strategy.",
+  desc: "Annex 1 §2–3. Evaluate the site Contamination Control Strategy (CCS) and quality risk governance for Critical systemic gaps.",
   steps: [
-    { id: "m1s1", station: "st_ccs", label: "Review the CCS board", type: "quiz",
+    { id: "m1s1", station: "st_ccs", label: "Audit the CCS and deviation governance", type: "quiz",
       questions: [
-        { q: "The board states the CCS covers 0 of 16 Annex 1 elements. What is the correct audit conclusion?",
-          o: [{ t: "The site has no holistic, risk-based CCS - this is the single most common Critical finding", ok: true, why: "Annex 1 §2.1 requires a holistic CCS covering all 16 elements, reviewed periodically and linked to deviations, trends and change control." },
-              { t: "Acceptable - the SOP index satisfies Annex 1", ok: false, why: "A document index is explicitly called out as insufficient." },
-              { t: "Minor documentation gap, record it as an observation", ok: false, why: "An absent or non-holistic CCS is usually Major or Critical." }],
-          closes: ["F-001", "F-002"] },
-        { q: "Which set must the CCS cover in full?",
-          o: [{ t: "Design, premises, equipment, personnel, utilities, raw materials, containers, supplier management, outsourced activities, process risk, PM, cleaning & disinfection, monitoring, prevention mechanisms, continual improvement and QA", ok: true, why: "Annex 1 §2.1.6 enumerates the 16 required elements." },
-              { t: "Only the elements relating to Grade A and Grade B areas", ok: false, why: "The CCS is site-wide, covering all grades and the full product lifecycle." },
-              { t: "Only equipment and utilities, as they drive sterility", ok: false, why: "Annex 1 requires all 16, including supplier management and continual improvement." }],
-          closes: [] },
-        { q: "The CCS was last reviewed in 2019 and is not linked to deviations or trends. What does Annex 1 require?",
-          o: [{ t: "Periodic review with links to deviations, trends, change control and CAPA", ok: true, why: "Annex 1 §2.1.4 and §2.1.5." },
-              { t: "Review only when the site is inspected", ok: false, why: "Periodic review is mandatory." },
-              { t: "Review on a five-year cycle", ok: false, why: "No fixed cycle is prescribed, but it must be periodic and linked to QRM." }],
-          closes: ["F-003"] },
-        { q: "A deviation is closed as 'human error' with no systemic root cause. How should the auditor grade it?",
-          o: [{ t: "Major to Critical - systemic root cause and CAPA are required", ok: true, why: "Annex 1 §2.2.4 and §3.4: human error is a trigger for further investigation, never a conclusion." },
-              { t: "Minor - training is planned", ok: false, why: "Recurring or systemic causes must be investigated." },
-              { t: "Acceptable if the operator signs the record", ok: false, why: "Signature does not substitute for root cause." }],
-          closes: ["F-006"] },
-        { q: "FMEA/HACCP for the aseptic process shows no residual risk justification. Correct audit action?",
-          o: [{ t: "Raise a finding - QRM must be applied to aseptic process design with residual risk accepted by QA", ok: true, why: "Annex 1 §2.3 and §3.3 require risk-based control strategy with documented residual risk." },
-              { t: "Accept - FMEA is not mandatory", ok: false, why: "A risk-based control strategy is required for all processes." },
-              { t: "Accept if the FMEA score is below the SOP threshold", ok: false, why: "A superficial FMEA without residual risk justification is a finding." }],
-          closes: ["F-004"] },
-        { q: "Two similar excursions in Grade B were never escalated to senior management. This indicates:",
-          o: [{ t: "Weak oversight of sterility assurance - escalation of repeated excursions must be demonstrated", ok: true, why: "Annex 1 §2.1.8 and §3.4 require management review and escalation." },
-              { t: "Nothing, EM trends cover it", ok: false, why: "Repeated excursions must trigger escalation and management review." },
-              { t: "Only an EM action-level issue", ok: false, why: "Repeated excursions are a management oversight issue regardless of level." }],
-          closes: ["F-005"] },
-        { q: "A contract steriliser and an external testing lab are used on site. What must exist?",
-          o: [{ t: "Quality agreements, and the CCS must extend to outsourced activities", ok: true, why: "Annex 1 §2.1.11 and §7.5." },
-              { t: "Purchase orders are sufficient", ok: false, why: "Quality agreements are required, not commercial ones." },
-              { t: "Only the testing lab needs coverage", ok: false, why: "Both contract manufacturers and testing labs must be covered." }],
-          closes: ["F-007"] }
+        { q: "The site presents a cross-referenced SOP index last reviewed in 2019 as its CCS, arguing that existing validated systems do not need replacement under Annex 1 §2.3. How must you rule?",
+          o: [
+            { t: "Critical finding: §2.3–2.5 requires an actively reviewed, holistic CCS assessing collective interactions across all 16 control elements, not a static SOP index", ok: true, why: "Annex 1 §2.3 states existing controls need not be replaced only if referenced in an active CCS where collective interactions are understood and periodically reviewed." },
+            { t: "Major finding only: a 5-year review interval is acceptable provided all 16 SOPs remain individually effective", ok: false, why: "A static SOP index fails to evaluate collective control interactions and ongoing risk trends required by §2.3–2.6." },
+            { t: "Compliant: Annex 1 §2.3 explicitly permits referencing existing control systems without replacing them", ok: false, why: "Referencing existing systems is only acceptable within a living, periodically reviewed CCS that links deviations and trends." },
+            { t: "Observation only: the CCS is an administrative summary; sterility is assured by validated processes and finished-product testing", ok: false, why: "Annex 1 §2.7 prohibits sole reliance on finished-product testing and mandates a comprehensive CCS." }
+          ],
+          closes: ["F-001"] },
+        { q: "During batch review, two Grade B environmental excursions were closed as 'isolated operator error—retrained' and excluded from adjacent batch investigations. Under Annex 1 §3.1.iii and §3.2, what is the correct audit determination?",
+          o: [
+            { t: "Critical finding: systemic root-cause analysis is missing, and excluding other potentially impacted batches requires documented scientific justification before batch certification", ok: true, why: "Annex 1 §3.2 mandates investigating all non-conformities for impact on other processes/batches, with any exclusion clearly justified and recorded." },
+            { t: "Compliant if the operator passed a visual gowning check immediately following the excursion", ok: false, why: "A single visual check does not replace systemic root-cause determination or cross-batch impact evaluation." },
+            { t: "Major finding: adjacent batches only require investigation if finished-product sterility testing fails", ok: false, why: "Annex 1 §3.2 requires cross-batch impact assessment prior to batch certification regardless of sterility test results." },
+            { t: "Acceptable provided the operator's annual gowning requalification is within its 12-month validity window", ok: false, why: "Valid gowning status does not excuse closing excursions as human error without root-cause analysis." }
+          ],
+          closes: ["F-002"] }
       ]
     }
   ]
 },
 {
   id: "m2", title: "Pressure cascade and airlock verification", anchor: "corridor",
-  desc: "Section 4. Verify differential pressure across every grade transition, test the airlock interlocks, and diagnose any cascade breach you find.",
+  desc: "Annex 1 §4.11–4.16. Test airlock interlocks, unidirectional material/waste separation, and pressure cascade integrity.",
   steps: [
-    { id: "m2s1", station: "st_lock_alc_dc", label: "Test the D/C airlock interlock", type: "quiz",
+    { id: "m2s1", station: "st_lock_alc_dc", label: "Verify airlock interlocking & unidirectional flows", type: "quiz",
       questions: [
-        { q: "You open the Grade D inner door of the D/C airlock, then try to open the outer door. What should happen?",
-          o: [{ t: "The outer door must be blocked and an alarm raised - both doors cannot be open simultaneously", ok: true, why: "Annex 1 §4.4.3 requires interlocked doors to prevent simultaneous opening." },
-              { t: "Both doors open, with a warning sign", ok: false, why: "This is exactly the bypass finding." },
-              { t: "The outer door opens only if the inner door is open more than 50 percent", ok: false, why: "Interlocks are binary - no safe partial state exists." }],
-          closes: ["F-013"] },
-        { q: "Annex 1 requires interlocks specifically because:",
-          o: [{ t: "Simultaneous opening destroys the pressure cascade and permits cross-contamination", ok: true, why: "Interlocks preserve the cascade and segregate the grades." },
-              { t: "It reduces cleaning frequency", ok: false, why: "Cleaning frequency is driven by monitoring data and the CCS." },
-              { t: "It satisfies the fire code only", ok: false, why: "Fire compliance is separate from the GMP rationale." }],
-          closes: [] },
-        { q: "Personnel, material and waste flows should be separated. Which observation is an Annex 1 §4.2 violation?",
-          o: [{ t: "Waste bins are wheeled from Grade B through the Grade D gowning room to the warehouse", ok: true, why: "Annex 1 §4.2.1 requires segregated, logical flows that prevent cross-contamination." },
-              { t: "Operators leave Grade B and gown in the Grade C corridor", ok: false, why: "That is the normal and required step-down." },
-              { t: "Components are moved from the warehouse through the pass-through hatch into Grade C", ok: false, why: "Material flow via a pass-through is the intended design." }],
-          closes: ["F-008"] }
+        { q: "The C/B airlock uses an audible buzzer instead of a mechanical/electronic interlock, and waste bags exit Grade B via the incoming material airlock during shift breaks. Under Annex 1 §4.11–4.13, what is required?",
+          o: [
+            { t: "Critical finding: Grade A/B airlocks require physical interlocking (not just audible warnings) and separate unidirectional egress—or validated time-based separation with contamination controls", ok: true, why: "Annex 1 §4.13 permits visual/audible warnings only for Grade C/D airlocks; Grade A/B airlocks require interlocking, and §4.11 requires separate unidirectional egress or controlled time-based separation." },
+            { t: "Compliant: audible alarms satisfy §4.13 across all cleanroom grades if operators are trained not to open both doors", ok: false, why: "Annex 1 §4.13 restricts visual/audible-only warnings to Grade C/D airlocks; Grade A/B airlocks must be interlocked." },
+            { t: "Major finding: waste may share incoming material airlocks without time separation if double-bagged in Grade B", ok: false, why: "Annex 1 §4.11 requires a separate unidirectional removal process or formal time-based separation with controls." },
+            { t: "Compliant provided the airlock flushes with HEPA-filtered air for at least 5 minutes between waste and material moves", ok: false, why: "Without interlocked doors and documented time-based procedural controls, cascade breach and cross-contamination occur." }
+          ],
+          closes: ["F-003"] }
       ]
     },
-    { id: "m2s2", station: "gauge_prod_b", label: "Read the Grade B differential pressure gauge", type: "quiz",
+    { id: "m2s2", station: "st_ahu", label: "Diagnose Grade B cascade drop & restore AHU-02 filtration", type: "act", apply: "resetAHU",
       questions: [
-        { q: "The Grade B / Grade C differential reads 8 Pa where the site target is 20 Pa. Annex 1 §4.3 expects at least 10-15 Pa between adjacent grades. What is the correct response?",
-          o: [{ t: "Raise a deviation, investigate the HVAC (filter loading), and do not accept the excursion", ok: true, why: "Differentials must be maintained, alarmed and investigated." },
-              { t: "Acceptable because the corridor is also clean", ok: false, why: "Cascade integrity is about direction of flow, not shared cleanliness." },
-              { t: "Raise corridor pressure to match Grade B", ok: false, why: "That inverts the cascade." },
-              { t: "Record as human error and close", ok: false, why: "Excursions require investigation, not closure." }],
-          closes: ["F-009"] }
-      ]
-    },
-    { id: "m2s3", station: "st_ahu", label: "AHU-02 filter section - diagnose and restore the cascade", type: "act", apply: "resetAHU",
-      questions: [
-        { q: "The AHU-02 pre-filter differential is 340 Pa (limit 150 Pa). After replacement the Grade B differential recovers to 20 Pa. What does this event prove?",
-          o: [{ t: "The cascade breach was a preventive maintenance failure on a loaded filter", ok: true, why: "Annex 1 §5.2 requires risk-based PM with defined limits; §6.2 covers HVAC." },
-              { t: "The differential gauge is faulty", ok: false, why: "The filter differential confirmed the cause." },
-              { t: "The corridor needs higher pressure", ok: false, why: "The root cause was filter loading in the AHU." }],
-          closes: ["F-018"] }
+        { q: "Grade B differential pressure dropped to +8 Pa (target +20 Pa) due to a loaded AHU-02 pre-filter (340 Pa), and an operator muted the low-pressure alarm for 45 minutes using a 60-minute alarm delay. Under Annex 1 §4.14 and §4.16, what is the compliance posture?",
+          o: [
+            { t: "Critical finding: adjacent grades require ≥10 Pa minimum differential, critical alarms must not be overridden without assessment, and any alarm delay must be justified in the CCS", ok: true, why: "Annex 1 §4.14 sets a 10 Pa minimum guidance value between adjacent grades, and §4.16 prohibits overriding warning signals without assessment and requires CCS justification for alarm delays." },
+            { t: "Compliant: because Grade B remained positive (+8 Pa) relative to Grade C, no ingress could occur and the 60-minute delay prevented nuisance alarms", ok: false, why: "Differentials below 10 Pa fail the Annex 1 §4.14 guidance threshold, and unassessed alarm overrides violate §4.16." },
+            { t: "Major finding: alarm delays up to 60 minutes are standard practice during door openings and do not require CCS justification", ok: false, why: "Annex 1 §4.16 explicitly states that where alarm delays are set, they must be assessed and justified within the CCS." },
+            { t: "Compliant once the pre-filter is replaced, provided no finished vials were in the room at the exact moment of inspection", ok: false, why: "Any batches produced during the unassessed cascade breach must be evaluated under §3.2." }
+          ],
+          closes: ["F-004"] }
       ]
     }
   ]
 },
 {
   id: "m3", title: "Airflow visualisation, HVAC recovery and premises", anchor: "prod_b",
-  desc: "Section 4 continued. Clear Grade A of obstructions, run a smoke study, and test HVAC recovery time.",
+  desc: "Annex 1 §4.4–4.32. Clear obstructions from Grade A first air, run airflow visualisation, and verify clean-up recovery.",
   steps: [
-    { id: "m3s1", station: "st_trolley", label: "Move the trolley obstructing the Grade A airflow", type: "act", apply: "pushTrolley",
+    { id: "m3s1", station: "st_trolley", label: "Clear obstructing trolley from Grade A unidirectional zone", type: "act", apply: "pushTrolley",
       questions: [
-        { q: "A trolley of components was parked inside the Grade A unidirectional airflow zone. Annex 1 §4.3 requires that the flow is not disrupted by operator movement or equipment placement. What is the audit position?",
-          o: [{ t: "The Grade A airflow protection is compromised; the area must be cleared and airflow re-qualified", ok: true, why: "Equipment placement that disrupts unidirectional flow is a direct Annex 1 §4.3 violation." },
-              { t: "Acceptable if the trolley is cleaned first", ok: false, why: "Cleaning does not restore airflow geometry." },
-              { t: "Only an issue during processing, not at rest", ok: false, why: "Both at-rest and in-operation states must be protected." }],
-          closes: ["F-011"] }
+        { q: "A stainless-steel component trolley is staged inside the Grade A perimeter, deflecting laminar airflow across open stoppers. Under Annex 1 §4.4 and §4.30, what defines compliant Grade A airflow?",
+          o: [
+            { t: "Uninterrupted 'first air' protection with homogeneous unidirectional velocity of 0.36–0.54 m/s at the working position, verified by airflow visualisation studies", ok: true, why: "Annex 1 §4.4 and §4.30 require unobstructed first-air protection and homogeneous unidirectional airflow of 0.36–0.54 m/s at the working position." },
+            { t: "Any positive downward velocity above 0.20 m/s, provided the trolley surfaces were wiped with sterile 70% IPA before entry", ok: false, why: "Surface disinfection does not prevent turbulent eddies from carrying operator/background particles onto exposed components; guidance velocity is 0.36–0.54 m/s." },
+            { t: "Unidirectional airflow is only required directly above the filling needles, not over stopper bowls or open primary packaging", ok: false, why: "Annex 1 §4.4 explicitly includes stopper bowls, open primary packaging, and aseptic connections inside the Grade A critical zone." },
+            { t: "Compliant if total particle counts at the adjacent wall sensor remain below 3,520 particles/m³", ok: false, why: "Particle counts at a remote sensor do not verify first-air protection at the exposed product interface." }
+          ],
+          closes: ["F-005"] }
       ]
     },
-    { id: "m3s2", station: "st_smoke", label: "Run a smoke study (airflow visualisation)", type: "act", apply: "smokeStudy",
+    { id: "m3s2", station: "st_smoke", label: "Execute airflow visualisation & evaluate HVAC recovery", type: "act", apply: "smokeStudy",
       questions: [
-        { q: "What is required of a smoke study under Annex 1 §4.4?",
-          o: [{ t: "Video-recorded studies at rest and in operation, with qualified equipment and defined acceptance criteria", ok: true, why: "Annex 1 §4.4.1 - the study must be recorded and reviewed." },
-              { t: "A single walk-through with a smoke pen", ok: false, why: "Formal, recorded studies are required." },
-              { t: "Only in Grade A", ok: false, why: "All grades with a defined airflow pattern must be covered." }],
-          closes: ["F-010"] },
-        { q: "Recovery test result: 22 minutes from the worst-case disturbance. What is the audit conclusion?",
-          o: [{ t: "Recovery time must be demonstrated, typically 15-20 minutes - the HVAC performance is not qualified", ok: true, why: "Annex 1 §4.4.4 - recovery time must be demonstrated for the HVAC design." },
-              { t: "22 minutes is acceptable", ok: false, why: "The demonstrated recovery must meet the justified target." },
-              { t: "Only relevant for Grade A", ok: false, why: "Recovery applies to all classified areas." }],
-          closes: ["F-015"] },
-        { q: "Cracked wall panels, an unsealed conduit penetration and a painted timber shelf were found in Grade C. Correct finding?",
-          o: [{ t: "Surface finishes must be smooth, non-shedding and sealed - raise a premises finding", ok: true, why: "Annex 1 §4.2.4 - cleanability and integrity of surfaces." },
-              { t: "Cosmetic, no action", ok: false, why: "Cracks and unsealed penetrations harbour contamination." },
-              { t: "Only a Grade A/B concern", ok: false, why: "All grades require intact, cleanable surfaces." }],
-          closes: ["F-014"] },
-        { q: "A sink with an open drain is installed inside the Grade B filling room. Annex 1 §4.3 says:",
-          o: [{ t: "Sinks and drains must not be present in Grade A/B areas", ok: true, why: "Annex 1 §4.3.6 - sinks and drains are prohibited in Grade A and B." },
-              { t: "Acceptable if the drain is disinfected daily", ok: false, why: "They must not be present at all in A/B." },
-              { t: "Acceptable in Grade C/D", ok: false, why: "C/D require sanitary design and maintenance." }],
-          closes: ["F-016"] },
-        { q: "The final changing room does not match the grade of the cleanroom it serves, and there is no step-over bench. This is:",
-          o: [{ t: "A change control design failure - Annex 1 §4.2.3 requires staged changing areas matching the grade", ok: true, why: "Annex 1 §4.2.3." },
-              { t: "A training issue", ok: false, why: "It is a facility design and qualification gap." },
-              { t: "Optional if hand washing is performed", ok: false, why: "Physical staging and grade matching are required." }],
-          closes: ["F-012"] }
+        { q: "Smoke visualisation was performed only 'at rest' without video retention, post-operation clean-up recovery took 26 minutes, and a floor drain with a water seal was found in Grade B. What is the correct regulatory assessment?",
+          o: [
+            { t: "Critical/Major: smoke studies must cover 'at rest' and simulated 'in operation' with retained video (§4.15), clean-up recovery must be <20 min (§4.29.iii), and drains are prohibited in Grade A/B (§4.9)", ok: true, why: "Annex 1 §4.15 mandates video-recorded smoke studies both at rest and in operation; §4.29.iii specifies a <20 min clean-up guidance value; §4.9 strictly prohibits sinks and drains in Grade A and B." },
+            { t: "Compliant: water-sealed floor drains are permitted in Grade B under §4.9, and a 26-minute recovery is acceptable for legacy HVAC", ok: false, why: "Trapped floor drains are only permitted in Grade C/D cleanrooms; sinks and drains are prohibited in Grade A and B (§4.9)." },
+            { t: "Major finding on recovery time only: smoke studies in operation are optional if 6-monthly requalification velocity tests pass", ok: false, why: "Annex 1 §4.15 explicitly requires airflow pattern studies both at rest and in operation (simulating interventions) with retained video recordings." },
+            { t: "Compliant provided the Grade B area is requalified every 12 months under §4.32", ok: false, why: "Annex 1 §4.32 mandates a maximum 6-month requalification interval for Grade A and B areas (12 months applies only to Grade C and D)." }
+          ],
+          closes: ["F-006"] }
       ]
     }
   ]
 },
 {
   id: "m4", title: "Isolator / RABS equipment and decontamination", anchor: "grade_a",
-  desc: "Sections 5 and 8. Test isolator glove integrity, review VHP decontamination and the RABS door practice.",
+  desc: "Annex 1 §4.18–4.22 & §5. Verify isolator glove leak testing, VHP bio-decontamination validation, and RABS intervention controls.",
   steps: [
-    { id: "m4s1", station: "st_glove", label: "Run the glove integrity test", type: "act", apply: "gloveTest",
+    { id: "m4s1", station: "st_glove", label: "Execute isolator glove integrity pressure-decay test", type: "act", apply: "gloveTest",
       questions: [
-        { q: "Glove #2 fails the leak test at 2.5 kPa above the pressure limit. Correct action?",
-          o: [{ t: "Quarantine the glove, replace it, record the failure and trend glove failures against the replacement schedule", ok: true, why: "Annex 1 §5.3.3 - visual checks, integrity testing and trending of failures." },
-              { t: "Patch the glove and keep using it", ok: false, why: "Isolator gloves are single-use; patching destroys integrity." },
-              { t: "Retest until it passes", ok: false, why: "Invalidates the test and the data." }],
-          closes: ["F-019", "F-020"] },
-        { q: "The site performs glove integrity testing but has no justified frequency. Annex 1 requires:",
-          o: [{ t: "A documented, risk-based frequency with trending of failures", ok: true, why: "Annex 1 §5.3.3." },
-              { t: "Quarterly testing as a fixed rule", ok: false, why: "Annex 1 is risk-based, not calendar-based." },
-              { t: "Testing only after a breach", ok: false, why: "A schedule must be established and justified." }],
-          closes: [] }
+        { q: "Glove #2 fails pressure-decay testing during an audit run, and records show glove integrity testing is only performed monthly rather than per batch/campaign. What does Annex 1 §4.21.i require?",
+          o: [
+            { t: "Critical finding: isolator gloves require visual inspection at each use plus physical leak testing at minimum at the beginning and end of each batch or campaign, with immediate quarantine on failure", ok: true, why: "Annex 1 §4.21.i.a mandates visual checks with each use and physical integrity testing at minimum at the start and end of each batch or campaign." },
+            { t: "Major finding: monthly physical leak testing is compliant if operators perform visual checks before each batch", ok: false, why: "Visual inspection alone cannot detect micro-pinholes; physical leak testing is required at the beginning and end of each batch/campaign." },
+            { t: "Compliant if the failed glove is double-gloved with a sterile outer glove to finish the current campaign", ok: false, why: "A non-integral isolator glove breaches the physical barrier between Grade A and the background environment." },
+            { t: "Acceptable for closed isolators operating in a Grade C background, as overpressure prevents ingress", ok: false, why: "Glove integrity testing applies to all isolator glove systems regardless of background grade (§4.21.i)." }
+          ],
+          closes: ["F-007"] }
       ]
     },
-    { id: "m4s2", station: "st_isolator", label: "Run the isolator VHP decontamination cycle", type: "act", apply: "vhp",
+    { id: "m4s2", station: "st_isolator", label: "Audit isolator VHP cycle & RABS door practice", type: "act", apply: "vhp",
       questions: [
-        { q: "The VHP cycle log records cycle time and temperature but no residual measurement and no biological indicator result. Correct finding?",
-          o: [{ t: "Decontamination must be validated with residual measurement and BI in worst-case locations", ok: true, why: "Annex 1 §5.3.5 and §8.5 - efficacy must be demonstrated." },
-              { t: "The cycle log is sufficient evidence", ok: false, why: "Cycle parameters alone do not prove efficacy." },
-              { t: "BI is only required for terminal sterilisation", ok: false, why: "Isolator decontamination requires BI challenge." }],
-          closes: ["F-021", "F-051"] }
-      ]
-    },
-    { id: "m4s3", station: "st_rabs", label: "RABS - review door opening during processing", type: "quiz",
-      questions: [
-        { q: "The RABS door was opened during filling to retrieve a component. Annex 1 §8.5 requires:",
-          o: [{ t: "Qualified decontamination or a documented risk assessment before opening during processing", ok: true, why: "Annex 1 §8.5.2." },
-              { t: "Nothing if the door is closed within 10 seconds", ok: false, why: "No time-based safe harbour exists." },
-              { t: "Operator discretion", ok: false, why: "Any intervention needs control and qualification." }],
-          closes: ["F-050"] },
-        { q: "A fill machine has a blind leg that cannot be drained and is difficult to clean. Which section is this raised under?",
-          o: [{ t: "Section 5 - equipment must be designed for cleanability and sterilisability", ok: true, why: "Annex 1 §5.1-5.2." },
-              { t: "Section 4 - premises only", ok: false, why: "Equipment design is Section 5." },
-              { t: "Section 9 - monitoring", ok: false, why: "The root cause is equipment design." }],
-          closes: ["F-017"] },
-        { q: "The filling line PLC writes to a local spreadsheet that operators can edit without audit trail. This is:",
-          o: [{ t: "A data integrity finding against automated systems and control software", ok: true, why: "Annex 1 §5.4 and §9.4 - electronic records need controls." },
-              { t: "Acceptable for a non-GMP record", ok: false, why: "It holds batch and EM data." },
-              { t: "An IT ticket, not a GMP finding", ok: false, why: "Electronic record controls are GMP requirements." }],
-          closes: ["F-022"] }
+        { q: "The isolator VHP cycle lacks Biological Indicator (BI) challenge data at worst-case locations, and operators briefly opened a RABS door mid-batch using a sterile tool to clear a fallen vial. Under Annex 1 §4.18, §4.22, and §8.16, how do you classify this?",
+          o: [
+            { t: "Critical finding: automated sporicidal bio-decontamination must be validated with BIs (with fingers separated on gloves), and opening RABS doors during processing compromises Grade A barrier protection without validated re-decontamination", ok: true, why: "Annex 1 §4.22.i requires validated automated sporicidal decontamination (with separated glove fingers), and RABS doors are rarely opened and only under strictly pre-defined, validated conditions." },
+            { t: "Compliant: using sterile forceps through an open RABS door for under 15 seconds preserves first-air protection", ok: false, why: "Opening a RABS door during aseptic filling disrupts unidirectional airflow and exposes the critical zone to background Grade B air." },
+            { t: "Major finding: chemical cycle parameters (VHP concentration, time, humidity) substitute for BI validation once initial IQ/OQ is signed", ok: false, why: "Annex 1 §4.22.i requires validated sporicidal efficacy rendering interior surfaces and critical zones free of viable microorganisms." },
+            { t: "Acceptable if the RABS is located in a Grade B room and settle plates show 0 CFU", ok: false, why: "Settle plates have limited sensitivity and cannot justify an unvalidated barrier breach (§9.1)." }
+          ],
+          closes: ["F-008"] }
       ]
     }
   ]
 },
 {
   id: "m5", title: "Utilities: WFI, clean steam and gases", anchor: "utility",
-  desc: "Section 6. Audit the water for injection loop, clean steam condensate, product-contact gases and the vacuum/cooling systems.",
+  desc: "Annex 1 §6.7–6.22. Audit WFI continuous monitoring and dead-leg design, pure steam quality, and point-of-use gas filtration.",
   steps: [
-    { id: "m5s1", station: "st_wfi", label: "WFI loop - sampling point and trend review", type: "act", apply: "wfiLogger",
+    { id: "m5s1", station: "st_wfi", label: "Install continuous WFI loop logger & review system design", type: "act", apply: "wfiLogger",
       questions: [
-        { q: "The WFI loop has no continuous temperature monitoring and the endotoxin trend is not reviewed. Annex 1 §6.1 requires:",
-          o: [{ t: "A continuously monitored loop with validated sanitisation and trending of TOC and endotoxin", ok: true, why: "Annex 1 §6.1.1-6.1.3." },
-              { t: "Periodic grab samples are sufficient", ok: false, why: "Continuous loop temperature monitoring is expected for WFI." },
-              { t: "Endotoxin is only required for the final product", ok: false, why: "The utility must be controlled and monitored." }],
-          closes: ["F-023"] },
-        { q: "A new continuous loop temperature logger has now been fitted and the chart is available. Which finding does this close?",
-          o: [{ t: "F-023 - WFI design, validation and monitoring deficiency", ok: true, why: "The corrective action directly addresses the utility finding." },
-              { t: "F-050 - RABS door practice", ok: false, why: "Unrelated." },
-              { t: "F-017 - equipment cleanability", ok: false, why: "Unrelated." }],
-          closes: [] }
+        { q: "The WFI distribution loop relies on daily grab samples instead of continuous TOC/conductivity/temperature (>70 °C) monitoring, and a branch pipe has a static dead leg of 5 internal pipe diameters. Under Annex 1 §6.7, §6.10, §6.15, and Glossary, what is the finding?",
+          o: [
+            { t: "Critical finding: WFI systems require continuous TOC/conductivity sensors, constant circulation (e.g., >70 °C), and dead legs no greater than 3 internal pipe diameters to prevent biofilm proliferation", ok: true, why: "Annex 1 §6.10, §6.15, and the Glossary definition of 'Dead leg' (>3 internal pipe diameters) mandate turbulent circulation, continuous TOC/conductivity monitoring, and elimination of static dead legs." },
+            { t: "Compliant: dead legs up to 6 pipe diameters are acceptable if the loop is sanitised quarterly with ozone", ok: false, why: "Annex 1 Glossary explicitly defines a non-circulating dead leg as greater than 3 internal pipe diameters." },
+            { t: "Major finding: continuous TOC and conductivity sensors are optional if daily compendial lab testing passes", ok: false, why: "Annex 1 §6.15 explicitly states WFI systems should include continuous monitoring systems such as TOC and conductivity." },
+            { t: "Compliant for RO/EDI-produced WFI, as ambient-temperature loops do not require continuous temperature monitoring", ok: false, why: "Ambient WFI loops carry higher microbial proliferation risk and still require continuous monitoring and validated sanitisation." }
+          ],
+          closes: ["F-009"] }
       ]
     },
-    { id: "m5s2", station: "st_gas", label: "Clean steam and nitrogen manifold", type: "quiz",
+    { id: "m5s2", station: "st_gas", label: "Verify pure steam & product-contact nitrogen filtration", type: "quiz",
       questions: [
-        { q: "Clean steam condensate is never tested. Annex 1 §6.2 requires testing for:",
-          o: [{ t: "Endotoxin and non-condensable gases", ok: true, why: "Annex 1 §6.2.1." },
-              { t: "Only microbial count", ok: false, why: "Endotoxin and non-condensable gases are both required." },
-              { t: "Only pH", ok: false, why: "Not the required parameters." }],
-          closes: ["F-024"] },
-        { q: "Nitrogen used to blanket the filling line has no point-of-use filter and no particle monitoring. Correct finding?",
-          o: [{ t: "Product-contact gases must be filtered, monitored for particles and viable counts, and tested at the point of use", ok: true, why: "Annex 1 §6.4." },
-              { t: "Acceptable for nitrogen from a certified supplier", ok: false, why: "Point-of-use testing is required." },
-              { t: "Only compressed air is regulated", ok: false, why: "All product-contact gases are covered." }],
-          closes: ["F-025"] }
-      ]
-    },
-    { id: "m5s3", station: "st_chiller", label: "Vacuum / cooling system heat exchanger", type: "quiz",
-      questions: [
-        { q: "An autoclave jacket heat exchanger is weeping cooling water into the clean steam line. This is:",
-          o: [{ t: "A cross-contamination risk requiring isolation, repair and microbiological assessment", ok: true, why: "Annex 1 §6.5 - utility systems must not create cross-contamination risk." },
-              { t: "A maintenance issue only", ok: false, why: "It directly threatens product and environment microbiological quality." },
-              { t: "Acceptable with a monthly visual check", ok: false, why: "An active leak requires corrective action and assessment." }],
-          closes: ["F-026"] }
+        { q: "Pure steam condensate is tested only for conductivity (no non-condensable gases, dryness fraction, or superheat), and nitrogen blanketing filled vials passes through a central 0.22 µm filter 15 meters upstream rather than at the point of use. Under Annex 1 §6.17 and §6.19, what is required?",
+          o: [
+            { t: "Major finding: pure steam requires periodic testing for non-condensable gases, dryness value, and superheat, and aseptic process gases must be filtered through a ≤0.22 µm sterilising filter at the point of use with batch integrity testing", ok: true, why: "Annex 1 §6.17 specifies non-condensable gases, dryness value, and superheat for pure steam; §6.19 mandates ≤0.22 µm filtration at the point of use with integrity test review for batch release." },
+            { t: "Compliant: a central sterilising filter in the utility room protects the entire stainless-steel distribution header", ok: false, why: "Annex 1 §6.19 requires sterilising-grade filtration at the point of use, with any downstream tubing sterilised." },
+            { t: "Compliant for pure steam condensate once it meets the WFI chemical monograph; physical steam parameters are optional", ok: false, why: "Annex 1 §6.17 requires periodic assessment of non-condensable gases, dryness fraction, and superheat." },
+            { t: "Major finding only if microbial air sampling of the nitrogen line exceeds 1 CFU/m³", ok: false, why: "Absence of point-of-use filtration and post-use integrity testing for overlay gas is a direct §6.19 non-compliance." }
+          ],
+          closes: ["F-010"] }
       ]
     }
   ]
 },
 {
   id: "m6", title: "Personnel gowning qualification", anchor: "garage",
-  desc: "Section 7. Verify gowning qualification, aseptic behaviour, training, health and contractor controls.",
+  desc: "Annex 1 §7.4–7.18. Verify aseptic gowning requalification, APS participation, and cross-area movement restrictions.",
   steps: [
-    { id: "m6s1", station: "st_gown", label: "Gowning qualification station", type: "quiz",
+    { id: "m6s1", station: "st_gown", label: "Audit Grade A/B gowning qualification & operator behaviour", type: "quiz",
       questions: [
-        { q: "Three operators have no current gowning qualification and no documented media fill participation. Correct grading?",
-          o: [{ t: "Critical to Major - Annex 1 §7 requires documented gowning qualification and media fill participation for operators", ok: true, why: "Annex 1 §7.2-7.3." },
-              { t: "Minor - retrain on the next campaign", ok: false, why: "Qualification must be in place before the work is performed." },
-              { t: "Acceptable with supervisor observation", ok: false, why: "Documented qualification is required." }],
-          closes: ["F-027"] },
-        { q: "The correct gowning sequence for Grade B is:",
-          o: [{ t: "Hand hygiene, cap, mask, gown, sanitised gloves, sanitise again, then step over the bench", ok: true, why: "Annex 1 §7.2 - gowning must be sequenced and assessed." },
-              { t: "Gloves first to avoid touching the gown", ok: false, why: "Gloves are donned last after gowning." },
-              { t: "Any order, provided the final result looks correct", ok: false, why: "Sequenced donning is part of qualification." }],
-          closes: ["F-029"] },
-        { q: "An operator was observed reaching over an open, exposed product. Annex 1 §7.3-7.4 requires:",
-          o: [{ t: "Aseptic behaviour training and monitoring, with intervention and deviation of the affected batch", ok: true, why: "Annex 1 §7.4 - aseptic technique and interventions." },
-              { t: "Only a verbal reminder", ok: false, why: "Aseptic interventions are deviations that require assessment." },
-              { t: "Retraining only if it happens again", ok: false, why: "The behaviour is a defined violation requiring action." }],
-          closes: [] }
-      ]
-    },
-    { id: "m6s2", station: "st_train", label: "Training, health and contractor records", type: "quiz",
-      questions: [
-        { q: "There is no ongoing practical training in aseptic technique, contamination risk or microbiology. Annex 1 §7.2 requires:",
-          o: [{ t: "Appropriate training with effectiveness checks, and training specific to the assigned role", ok: true, why: "Annex 1 §7.2 - training and effectiveness checks." },
-              { t: "One induction course at hiring", ok: false, why: "Ongoing, role-specific training is required." },
-              { t: "Training only for Grade A operators", ok: false, why: "All personnel entering classified areas need training." }],
-          closes: ["F-028"] },
-        { q: "There is no policy for illness reporting and no exclusion of symptomatic personnel. Correct finding:",
-          o: [{ t: "Personnel with health conditions that may compromise product quality must be excluded, with a documented illness policy", ok: true, why: "Annex 1 §7.1 - health and hygiene procedures." },
-              { t: "No finding - the operator self-manages", ok: false, why: "A documented policy is required." },
-              { t: "Only applies to Grade A", ok: false, why: "It applies to all areas where product is protected." }],
-          closes: ["F-030"] },
-        { q: "A microbiologist walks from the microbiology lab directly into the Grade B filling room without a gowning change or controls. Annex 1 §7.5:",
-          o: [{ t: "Movement between microbiology/animal areas and cleanrooms must be controlled to prevent cross-contamination", ok: true, why: "Annex 1 §7.5 - specific controls for movement." },
-              { t: "Acceptable if they wash their hands", ok: false, why: "A dedicated change procedure is required." },
-              { t: "Only applies to Grade A", ok: false, why: "Applies to all cleanroom grades." }],
-          closes: ["F-031"] },
-        { q: "An engineer carried out a maintenance task inside Grade B at night with no training record. Annex 1 §7.6:",
-          o: [{ t: "Contractors and engineers entering cleanrooms must be trained and qualified, with supervision and recorded entry", ok: true, why: "Annex 1 §7.6." },
-              { t: "Acceptable with a site escort", ok: false, why: "Training and qualification records are required in addition to escort." },
-              { t: "Acceptable out of hours when fewer people are present", ok: false, why: "Hours do not remove the requirement." }],
-          closes: ["F-032"] },
-        { q: "Gowns are laundered and reused for 20 cycles with no validation of the number of cycles or sterilisation method. Correct finding:",
-          o: [{ t: "Gown reuse and laundry must be validated, including cycle number and sterilisation method", ok: true, why: "Annex 1 §7.4 - gowning and laundry control." },
-              { t: "Acceptable if the laundry is accredited", ok: false, why: "The site must validate the specific process." },
-              { t: "A visual inspection of the gown is sufficient", ok: false, why: "Cycle validation is required." }],
-          closes: ["F-033"] }
+        { q: "Two operators performing aseptic filling in Grade B/A passed initial gowning 14 months ago (no annual reassessment) and have not yet participated in an APS, and one operator reached directly over open vials to upright a tipped container. Under Annex 1 §7.4 and §7.18, what is the finding?",
+          o: [
+            { t: "Critical finding: unsupervised Grade A/B access requires annual visual + microbial gowning reassessment AND successful APS participation (§7.4), and obstructing first air over open product is a severe aseptic breach (§7.18)", ok: true, why: "Annex 1 §7.4 requires annual visual and microbial gowning reassessment plus successful APS participation before unsupervised Grade A/B access; §7.18 prohibits obstructing first air." },
+            { t: "Major finding: operators may work unsupervised in Grade B prior to APS participation if supervised during their first two commercial fills", ok: false, why: "Annex 1 §7.4 explicitly restricts unsupervised access to personnel who have passed gowning assessment AND participated in a successful APS." },
+            { t: "Compliant if gowning reassessment is performed every 24 months and gloved finger dabs show <5 CFU", ok: false, why: "Gowning compliance must be confirmed by periodic reassessment at least annually (§7.4), and Grade A glove limits are 0 CFU (no growth)." },
+            { t: "Acceptable to upright a tipped vial by hand if the operator sanitises gloves with sterile 70% IPA immediately beforehand", ok: false, why: "Operators must never obstruct first air over open containers and must use sterile tools for manipulations (§7.18, §8.16)." }
+          ],
+          closes: ["F-011", "F-012"] }
       ]
     }
   ]
 },
 {
   id: "m7", title: "Aseptic processing, media fill and sterilisation", anchor: "prod_b",
-  desc: "Section 8. Respond to aseptic interventions on the filling line, then audit the media fill, autoclave and freeze dryer.",
+  desc: "Annex 1 §8.16, §8.38–8.61, §8.123–8.126, and §9.33–9.46. Manage live aseptic interventions and audit APS/sterilisation records.",
   steps: [
-    { id: "m7s1", station: "st_line", label: "Run the media fill - respond to interventions", type: "event", apply: "mediaFill",
+    { id: "m7s1", station: "st_line", label: "Manage live aseptic line interventions", type: "event", apply: "mediaFill",
       event: {
-        prompt: "The filling line is running the media fill. An operator reaches across the open product to adjust the guide rail.",
-        choices: [{ t: "Stop the line and sanitise the area", ok: true, why: "Correct. Reaches-over is a categorised intervention requiring line stop and sanitisation." },
-                   { t: "Adjust quickly and continue - it is a short reach", ok: false, why: "Any reach-over requires the line to stop, the area to be sanitised and the intervention to be recorded." },
-                   { t: "Continue and record it in the log at the end of the run", ok: false, why: "Interventions must be handled in real time and categorised." }]
+        prompt: "During an active media fill, a sensor bracket loosens next to the filling needles. An operator prepares to reach across open vials with a gloved hand to tighten it.",
+        choices: [
+          { t: "Halt the line immediately, clear exposed vials per SOP, execute the qualified corrective intervention using sterile tools without blocking first air, and log operator/duration", ok: true, why: "Annex 1 §8.16–8.17 & §9.41 require qualified interventions using sterile tools, line clearance per SOP, and batch-record logging of time, duration, and operator." },
+          { t: "Allow the operator to tighten the bracket while the line runs so the simulation captures worst-case dynamic turbulence", ok: false, why: "Annex 1 §9.35 states APS must not be used to justify practices that pose unnecessary contamination risks." },
+          { t: "Allow the reach-over if the operator sprays sterile IPA over the open vials immediately afterward", ok: false, why: "Spraying disinfectant over open product/media containers contaminates the batch and invalidates sterility." }
+        ]
       },
       followUp: {
-        prompt: "The stopper bowl jams and the line stops. You are mid media fill.",
-        choices: [{ t: "Stop, sanitise, replace the component and continue with the run documented as an intervention", ok: true, why: "Correct - line stop, component replacement and sanitisation, with the run treated as an intervention." },
-                   { t: "Restart the line and note the jam in the batch record only", ok: false, why: "Category 2 interventions require line stop and sanitisation of affected components." },
-                   { t: "Discard the fill and restart from zero volume", ok: false, why: "Over-reaction - the correct response is stop, sanitise, replace, document." }]
+        prompt: "After incubation, 1 of 6,200 APS vials shows turbidity. QA proposes discarding the turbid vial, re-incubating the rest, and running 1 confirmatory media fill.",
+        choices: [
+          { t: "Fail the APS immediately: identify the isolate to species level, quarantine all batches filled since the last successful APS, investigate root cause, and run at least 3 consecutive successful repeat APS", ok: true, why: "Annex 1 §9.43 and §9.46 mandate a zero-growth target, species-level identification, quarantine of subsequent batches, batch review since the last passing APS, and normally ≥3 consecutive successful repeat APS runs." },
+          { t: "Invalidate the positive vial as a laboratory handling artefact if environmental monitoring during the run showed 0 CFU", ok: false, why: "Annex 1 §9.46 treats any contaminated unit as a failed APS requiring full investigation and ≥3 repeat runs." },
+          { t: "Accept the run under the historical 0.1% contamination limit (1/6,200 = 0.016%) and document a minor deviation", ok: false, why: "Annex 1 §9.46 eliminated the 0.1% allowance: the target is zero growth and any contaminated unit fails the APS." }
+        ]
       },
-      followUp2: {
-        prompt: "A maintenance engineer enters the Grade A suite mid-fill.",
-        choices: [{ t: "Stop the line, escort the engineer out and assess the intervention before continuing", ok: true, why: "Correct - any personnel entry during processing is an intervention requiring assessment." },
-                   { t: "Let them finish the task quickly, it is only a few minutes", ok: false, why: "Unqualified entry into Grade A during processing is a Critical intervention." },
-                   { t: "Ask them to keep the door closed and carry on", ok: false, why: "The grade A airflow and the integrity of the session are already compromised." }]
-      },
-      closes: ["F-037", "F-038", "F-039"]
+      closes: ["F-013", "F-014"]
     },
-    { id: "m7s2", station: "st_line", label: "Media fill documentation review", type: "quiz",
+    { id: "m7s2", station: "st_autoclave", label: "Audit autoclave & lyophilizer qualification", type: "quiz",
       questions: [
-        { q: "A media fill covers the slowest line speed only, for 4 hours, one shift, one fill volume. Annex 1 §8.2 requires that media fills:",
-          o: [{ t: "Represent the worst case - duration, interventions, line speeds, fill volumes, stoppers and shifts", ok: true, why: "Annex 1 §8.2.1-8.2.2." },
-              { t: "Cover the shortest run only", ok: false, why: "The worst case is required." },
-              { t: "Cover at least one line per site", ok: false, why: "Each line and each shift needs representation." }],
-          closes: [] },
-        { q: "A growth positive is reported as 'contamination, source unknown'. Annex 1 §8.2.7 requires:",
-          o: [{ t: "Identification to species level, a root cause investigation and, where relevant, a deviation", ok: true, why: "Annex 1 §8.2.7 - investigation, not a generic label." },
-              { t: "Repeat the media fill", ok: false, why: "Investigation and species ID come first." },
-              { t: "Discard the batch and close the event", ok: false, why: "The investigation is what closes the event." }],
-          closes: ["F-040"] },
-        { q: "Media are prepared and incubated at 30-35 C and 20-25 C for five days, with reading on day 5 only. Annex 1 §8.2.5:",
-          o: [{ t: "Incubation conditions and the reading schedule must be justified, with inspection by trained personnel throughout", ok: true, why: "Annex 1 §8.2.5." },
-              { t: "Any incubation temperature is acceptable", ok: false, why: "Conditions must be justified." },
-              { t: "Day 5 reading is sufficient", ok: false, why: "Continuous, trained inspection is required." }],
-          closes: ["F-041"] },
-        { q: "The growth promotion test uses a standard ATCC organism only. Annex 1 §8.2.6 expects:",
-          o: [{ t: "Growth promotion with relevant organisms, including the site's own environmental isolates", ok: true, why: "Annex 1 §8.2.6." },
-              { t: "A single standard strain is sufficient", ok: false, why: "Environmental isolates must be included." },
-              { t: "Growth promotion is only for the media supplier's certificate", ok: false, why: "The site must perform it in use." }],
-          closes: ["F-042"] }
-      ]
-    },
-    { id: "m7s3", station: "st_autoclave", label: "Media autoclave - cycle qualification", type: "quiz",
-      questions: [
-        { q: "The autoclave has no heat distribution and penetration studies and no biological indicators. Annex 1 §8.1 requires:",
-          o: [{ t: "Validated cycles with heat distribution and penetration studies and BI, with load patterns defined and qualified", ok: true, why: "Annex 1 §8.1." },
-              { t: "Cycle time and temperature records are sufficient", ok: false, why: "Records alone do not demonstrate the cycle delivers lethality to the load." },
-              { t: "BIs are optional for a media autoclave", ok: false, why: "BI challenge is required." }],
-          closes: ["F-034", "F-035"] },
-        { q: "Leak and air-removal tests are not performed on the autoclave. Annex 1 §8.1.3:",
-          o: [{ t: "Leak and air-over-pressure tests are required on each cycle or at the defined frequency", ok: true, why: "Annex 1 §8.1.3." },
-              { t: "Only for terminal sterilisation cycles", ok: false, why: "The requirement applies to the sterilisation equipment used." },
-              { t: "Optional if the chamber is new", ok: false, why: "Cycle-based control applies throughout." }],
-          closes: ["F-036"] }
-      ]
-    },
-    { id: "m7s4", station: "st_lyo", label: "Freeze dryer - integrity and transfer", type: "quiz",
-      questions: [
-        { q: "During transfer, partially stoppered vials are held on a trolley outside the Grade A zone for up to 4 minutes. Annex 1 §8.4:",
-          o: [{ t: "Partially stoppered vials must be protected in Grade A or a classified environment during transfer", ok: true, why: "Annex 1 §8.4.2." },
-              { t: "Acceptable if the trolley is covered", ok: false, why: "The protection required is a Grade A environment." },
-              { t: "Acceptable if the transfer is under 5 minutes", ok: false, why: "No time-based exemption exists." }],
-          closes: ["F-048"] },
-        { q: "The freeze dryer chamber has never had a leak rate or integrity test. Annex 1 §8.4.3 requires:",
-          o: [{ t: "Demonstrated chamber integrity, leak rate qualification and a validated sterilisation of the chamber", ok: true, why: "Annex 1 §8.4.3." },
-              { t: "Only a visual check of the door seal", ok: false, why: "Integrity must be demonstrated." },
-              { t: "Not applicable - lyophilised product is sterile", ok: false, why: "Sterility is not the only attribute; container integrity and residual moisture matter." }],
-          closes: ["F-049"] }
+        { q: "The porous-load prevacuum autoclave runs weekly air-removal tests (not daily), and partially stoppered lyophilizer vials are wheeled across Grade B in an uncovered stainless tray without pre-cycle lyophilizer leak-rate verification. Under Annex 1 §8.61 and §8.124–8.126, what is required?",
+          o: [
+            { t: "Major/Critical: autoclaves require daily air-removal testing (or air detector), lyophilizer chamber leak rate must be checked at the start of every cycle, and partially stoppered vials require Grade A protection (or validated closed boxes) during transfer", ok: true, why: "Annex 1 §8.61 requires daily air-removal testing for prevacuum autoclaves; §8.124 requires chamber leak checking at the start of every cycle; §8.126.ii requires Grade A transfer conditions or validated closed boxes." },
+            { t: "Compliant: weekly Bowie-Dick air-removal testing is sufficient if chamber drain temperature is continuously recorded", ok: false, why: "Annex 1 §8.61 specifies that air removal test cycles should normally be performed on a daily basis." },
+            { t: "Compliant for lyophilizer transfer if transit time across Grade B is validated to be under 2 minutes", ok: false, why: "Annex 1 §8.126.ii requires continuous Grade A conditions (e.g., mobile UDAF cart) or validated closed transfer boxes—never open exposure in Grade B." },
+            { t: "Major finding on autoclave only: lyophilizer chamber leak testing is only required after gasket replacement", ok: false, why: "Annex 1 §8.124 requires maximum permitted air leakage into the lyophilizer to be checked at the start of every cycle." }
+          ],
+          closes: ["F-015"] }
       ]
     }
   ]
 },
 {
   id: "m8", title: "Sterilising filtration and container closure", anchor: "prod_b",
-  desc: "Section 8 continued. Test a sterilising filter, review bioburden and PUPSIT, then audit capping and container closure integrity.",
+  desc: "Annex 1 §8.22, §8.27–8.28, §8.87–8.93, and §8.136. Audit PUPSIT, capping air protection, CCIT, and SUS controls.",
   steps: [
-    { id: "m8s1", station: "st_pupsit", label: "Run the pre-use integrity test (PUPSIT)", type: "act", apply: "pupsit",
+    { id: "m8s1", station: "st_pupsit", label: "Execute PUPSIT & review filtration controls", type: "act", apply: "pupsit",
       questions: [
-        { q: "The pre-use integrity test FAILS (the filter is not intact before use). What is the correct action?",
-          o: [{ t: "Reject the filter, raise a deviation, investigate and do not use the filter", ok: true, why: "Annex 1 §8.2.10 - failed integrity tests are deviations and the filter must not be used." },
-              { t: "Use it anyway and record the failure", ok: false, why: "A failed filter cannot be used." },
-              { t: "Retest until it passes", ok: false, why: "Invalidates the test." }],
-          closes: ["F-043", "F-045"] },
-        { q: "The site performs no PUPSIT. Annex 1 §8.2.10 permits this only if:",
-          o: [{ t: "A documented risk assessment justifies the omission", ok: true, why: "Annex 1 §8.2.10 allows PUPSIT omission with a documented risk assessment." },
-              { t: "Nothing - PUPSIT is mandatory", ok: false, why: "A risk assessment is the recognised alternative route." },
-              { t: "Only if the filter supplier is qualified", ok: false, why: "Supplier qualification does not remove the site risk assessment." }],
-          closes: [] }
+        { q: "The site omits Pre-Use Post-Sterilisation Integrity Testing (PUPSIT) on a 500 L bulk batch citing vendor CoA testing, and bioburden is sampled only after the first redundant filter rather than upstream. Under Annex 1 §8.87 and §8.93, what is the finding?",
+          o: [
+            { t: "Critical finding: PUPSIT is required unless process constraints (e.g., very small volumes) prevent it AND a thorough risk assessment is documented; bioburden must be sampled prior to the first sterilising filter", ok: true, why: "Annex 1 §8.87 permits omitting PUPSIT only when genuine process constraints exist alongside a thorough supply-chain and process risk assessment; §8.93 requires bioburden sampling prior to the first filter in a redundant setup." },
+            { t: "Compliant: a post-use bubble point test and a qualified supplier certificate eliminate the need for PUPSIT", ok: false, why: "Post-use testing alone can miss filter damage masked by product fouling/clogging during filtration (§8.87.iii)." },
+            { t: "Major finding only: in a redundant filtration setup, bioburden sampling between the primary and secondary filters is preferred", ok: false, why: "Annex 1 §8.93 explicitly mandates sampling prior to the first filter when a redundant filtration set-up is used." },
+            { t: "Compliant if the primary filter passes post-use integrity testing, as the secondary filter provides 100% backup", ok: false, why: "Lack of PUPSIT without valid process constraints and risk assessment violates §8.87." }
+          ],
+          closes: ["F-016"] }
       ]
     },
-    { id: "m8s2", station: "st_pupsit", label: "Bioburden and filter validation review", type: "quiz",
+    { id: "m8s2", station: "st_capping", label: "Audit vial capping & fusion-sealed CCIT", type: "quiz",
       questions: [
-        { q: "Pre-filtration bioburden is 45 CFU/100 mL. Annex 1 §8.2.12 sets a limit of:",
-          o: [{ t: "Not more than 10 CFU/100 mL before filtration", ok: true, why: "Annex 1 §8.2.12." },
-              { t: "Not more than 100 CFU/100 mL", ok: false, why: "The limit is 10 CFU/100 mL." },
-              { t: "Not more than 1000 CFU/mL", ok: false, why: "Wrong limit and wrong unit." }],
-          closes: ["F-046"] },
-        { q: "The filter validation is generic and covers no bacterial retention, extractables or compatibility for this product. Correct finding:",
-          o: [{ t: "Filter validation must be product-specific with retention, E&L and compatibility", ok: true, why: "Annex 1 §8.2.11." },
-              { t: "Generic supplier validation is acceptable", ok: false, why: "Product-specific validation is required." },
-              { t: "Only retention is required", ok: false, why: "E&L and compatibility are also required." }],
-          closes: ["F-044"] },
-        { q: "The maximum validated hold time for filter use is not established. Annex 1 §8.2.9 requires:",
-          o: [{ t: "Hold times to be validated and not exceeded", ok: true, why: "Annex 1 §8.2.9." },
-              { t: "Hold times are not a GMP topic", ok: false, why: "They are part of filter validation." },
-              { t: "Hold times are set by the operator judgement", ok: false, why: "They must be validated." }],
-          closes: ["F-047"] }
-      ]
-    },
-    { id: "m8s3", station: "st_capping", label: "Capping and container closure integrity", type: "quiz",
-      questions: [
-        { q: "Capping is performed in Grade C production with a Grade C background air supply. Annex 1 §8.6 requires:",
-          o: [{ t: "Capping in Grade A or under a Grade A air supply, plus crimp force verification", ok: true, why: "Annex 1 §8.6.1-8.6.3." },
-              { t: "Capping may be in Grade C if the line is cleaned first", ok: false, why: "Capping is specifically controlled to Grade A conditions." },
-              { t: "Capping location is not specified by Annex 1", ok: false, why: "It is explicitly specified." }],
-          closes: ["F-056"] },
-        { q: "Stability studies use dye ingress only. Annex 1 §8.6.5 requires CCIT:",
-          o: [{ t: "As part of stability and shelf-life studies, using a qualified method", ok: true, why: "Annex 1 §8.6.5." },
-              { t: "Only when a customer complains", ok: false, why: "CCIT is part of the stability programme." },
-              { t: "Dye ingress is an acceptable substitute", ok: false, why: "Annex 1 specifies CCIT, and dye ingress alone does not address microbial ingress." }],
-          closes: ["F-057"] }
-      ]
-    },
-    { id: "m8s4", station: "st_store", label: "Component store - transfer ports, single-use systems and depyrogenation", type: "quiz",
-      questions: [
-        { q: "Material enters the cleanroom through rapid transfer ports with no validation. Annex 1 §8.5.4 requires:",
-          o: [{ t: "Transfer through RTPs and transfer ports to be validated, including decontamination and integrity", ok: true, why: "Annex 1 §8.5.4." },
-              { t: "Unvalidated RTP use is acceptable with a wipe-down record", ok: false, why: "Validation is required." },
-              { t: "Only RTP filters need validation", ok: false, why: "The whole transfer route must be validated." }],
-          closes: ["F-052"] },
-        { q: "Blow-fill-seal extrusion air is not monitored for particulates and the line is not qualified. Annex 1 §8.4:",
-          o: [{ t: "BFS equipment must be qualified with extrusion air and particulate monitoring", ok: true, why: "Annex 1 §8.4 - BFS is a closed system with specific control expectations." },
-              { t: "BFS is exempt because it is a closed system", ok: false, why: "Closed systems still require qualification and monitoring." },
-              { t: "Only endotoxin monitoring is needed", ok: false, why: "Particulate and extrusion air monitoring are required." }],
-          closes: ["F-053"] },
-        { q: "Single-use systems have no integrity testing and no supply chain or extractables assessment. Annex 1 §8.3:",
-          o: [{ t: "SUS components require an integrity assessment, supply chain control and extractables/leachables evaluation", ok: true, why: "Annex 1 §8.3 - single-use systems and their supply chain." },
-              { t: "SUS are exempt from qualification", ok: false, why: "They require justification and control." },
-              { t: "Only the final filter needs assessment", ok: false, why: "The whole assembly and supply chain matter." }],
-          closes: ["F-054"] },
-        { q: "Vials and stoppers are washed but never depyrogenated. Annex 1 §8.2 and §8.6 require:",
-          o: [{ t: "Components to be depyrogenated and sterilised using validated processes", ok: true, why: "Annex 1 requires validated depyrogenation and sterilisation." },
-              { t: "Washing alone is sufficient", ok: false, why: "Depyrogenation is a distinct validated step." },
-              { t: "Only for the final product", ok: false, why: "Components must be controlled." }],
-          closes: ["F-055"] }
+        { q: "Aseptically stoppered vials exit Grade B into a Grade C capping room without Grade A air supply protection or stopper-height detection, and 50 mL BFS ampoules undergo 100% visual inspection instead of physical CCIT. Under Annex 1 §8.22 and §8.27–8.28, what is required?",
+          o: [
+            { t: "Critical finding: non-aseptic capping requires Grade A air supply protection plus automated missing/displaced stopper rejection, and fusion-sealed containers ≤100 mL require 100% validated integrity testing (visual inspection is unacceptable)", ok: true, why: "Annex 1 §8.27–8.28 mandates Grade A air supply protection and automated stopper-height detection prior to crimping; §8.22 mandates 100% validated integrity testing for fusion-sealed units ≤100 mL and explicitly rejects visual inspection." },
+            { t: "Compliant: once rubber stoppers are fully seated inside Grade A, vials are closed containers and Grade C air is adequate for crimping", ok: false, why: "Un-crimped stoppers can dislodge or allow micro-ingress; Annex 1 §8.27 requires Grade A air supply protection until crimped." },
+            { t: "Major finding on capping only: 100% automated camera visual inspection satisfies §8.22 for BFS ampoules ≤100 mL", ok: false, why: "Annex 1 §8.22 explicitly states: 'It should be noted that visual inspection is not considered as an acceptable integrity test method.'" },
+            { t: "Compliant if statistical AQL vacuum-decay CCIT is performed on 200 units per batch", ok: false, why: "Reduced sampling is only permitted for large-volume containers >100 mL; containers ≤100 mL require 100% integrity testing (§8.22)." }
+          ],
+          closes: ["F-017", "F-018"] }
       ]
     }
   ]
 },
 {
   id: "m9", title: "Environmental monitoring and quality control", anchor: "grade_a",
-  desc: "Sections 9 and 10. Audit Grade A monitoring, viable sampling, excursion investigation and the QC test methods.",
+  desc: "Annex 1 §5.9, §9.17, §9.30–9.31, and §10.5–10.10. Audit Grade A particle sampling, species ID, and batch certification.",
   steps: [
-    { id: "m9s1", station: "st_counter", label: "Grade A continuous particle monitoring", type: "act", apply: "relocateCounter",
+    { id: "m9s1", station: "st_counter", label: "Relocate Grade A continuous particle counter", type: "act", apply: "relocateCounter",
       questions: [
-        { q: "The single Grade A particle counter sits behind the filling line, not at the critical filling point, and the sample tubing has nine bends. Annex 1 §9.3 requires:",
-          o: [{ t: "Representative, risk-based continuous monitoring with short, limited-bend tubing", ok: true, why: "Annex 1 §9.3.2-9.3.3." },
-              { t: "One counter per room is acceptable wherever it is placed", ok: false, why: "Location must represent the critical location." },
-              { t: "Tubing length is not regulated", ok: false, why: "Sample tubing must be short and have limited bends." }],
-          closes: ["F-059"] }
+        { q: "The Grade A continuous particle counter uses 2.4 m of coiled tubing with a non-isokinetic probe sampling at 14 L/min, and a single 1 CFU settle-plate recovery in Grade A was closed without species ID because 4-hour average counts were low. Under Annex 1 §5.9, §9.17, and §9.30–9.31, what is the finding?",
+          o: [
+            { t: "Critical finding: Grade A requires ≥28 L/min (1 ft³/min) continuous sampling with isokinetic heads and tubing ≤1 m, and ANY growth in Grade A (limit: no growth) triggers mandatory investigation and species-level ID", ok: true, why: "Annex 1 §5.9 restricts tubing length to ≤1 m with isokinetic heads; §9.17 requires ≥28 L/min continuous flow; §9.30 Table 6 Note (c) and §9.31 mandate investigation and species identification for any Grade A growth." },
+            { t: "Major finding: 2.4 m tubing is acceptable for ≥0.5 µm particles if a correction factor is applied to ≥5.0 µm counts", ok: false, why: "Long tubing with bends causes impaction loss of ≥5 µm macro-particles and delays transient event detection (§5.9, §9.17)." },
+            { t: "Compliant on the settle plate: 1 CFU is within analytical variability and only requires species ID if ≥3 CFU are recovered", ok: false, why: "Annex 1 Table 6 sets the Grade A action limit at 'No growth', and Note (c) / §9.31 require investigation and species ID for any growth." },
+            { t: "Acceptable if sample flow rate is 14 L/min, provided two counters share the Grade A zone", ok: false, why: "Annex 1 §9.17 explicitly specifies a minimum sample flow rate of at least 28 litres (1 ft³) per minute." }
+          ],
+          closes: ["F-019", "F-020"] }
       ]
     },
-    { id: "m9s2", station: "st_settle", label: "Viable monitoring in Grade A", type: "quiz",
+    { id: "m9s2", station: "st_sterility", label: "Audit sterility sampling & batch certification criteria", type: "quiz",
       questions: [
-        { q: "Grade A has only a settle plate every four hours. Annex 1 §9.4 expects:",
-          o: [{ t: "Settle plates, contact plates, finger dabs and active air sampling at critical locations, aligned with risk", ok: true, why: "Annex 1 §9.4.2." },
-              { t: "Settle plates alone are sufficient", ok: false, why: "A combination of methods is expected." },
-              { t: "Viable monitoring in Grade A is optional", ok: false, why: "It is required." }],
-          closes: ["F-060"] }
-      ]
-    },
-    { id: "m9s3", station: "st_bsc", label: "Alert and action limits", type: "quiz",
-      questions: [
-        { q: "The Grade B alert limit was set as a round number of 1000 particles/m3. Annex 1 §9.2 requires:",
-          o: [{ t: "Alert and action limits to be statistically derived and to meet the Annex 1 limits", ok: true, why: "Annex 1 §9.2.2." },
-              { t: "Round numbers are acceptable for alerts", ok: false, why: "Limits must be statistically derived." },
-              { t: "Only action limits must meet Annex 1", ok: false, why: "Both alert and action limits are constrained." }],
-          closes: ["F-058"] }
-      ]
-    },
-    { id: "m9s4", station: "st_colony", label: "Microbiology lab - species ID, trending and disinfectant efficacy", type: "quiz",
-      questions: [
-        { q: "A Grade B excursion is investigated but no species identification is performed. Annex 1 §9.5 requires:",
-          o: [{ t: "Species identification of the isolates and a satisfactory root cause investigation", ok: true, why: "Annex 1 §9.5." },
-              { t: "Counts alone are sufficient", ok: false, why: "Species ID is required for investigation." },
-              { t: "Only for Grade A excursions", ok: false, why: "Grade B excursions also require ID." }],
-          closes: ["F-061"] },
-        { q: "The site only identifies isolates when an action limit is exceeded. Annex 1 §9.5 expects:",
-          o: [{ t: "Identification at alert level too, with an in-house library and genotypic methods where needed", ok: true, why: "Annex 1 §9.5.2-9.5.3." },
-              { t: "Identification at action level only is acceptable", ok: false, why: "Alert-level trends need identification." },
-              { t: "No library is required", ok: false, why: "A site isolate library is expected." }],
-          closes: ["F-063"] },
-        { q: "EM data is reviewed monthly with no link to personnel, interventions, equipment or batch outcomes. Annex 1 §9.6 requires:",
-          o: [{ t: "Timely trending with cross-correlation to personnel, interventions, equipment and batch outcomes", ok: true, why: "Annex 1 §9.6 - trending must be data-rich and timely." },
-              { t: "Monthly review is sufficient", ok: false, why: "Retrospective-only trending is a finding." },
-              { t: "Correlation is optional", ok: false, why: "Correlation is explicitly expected." }],
-          closes: ["F-062"] },
-        { q: "Disinfectant efficacy was only validated on a stainless steel coupon. Annex 1 §9.7 requires:",
-          o: [{ t: "In-use surface testing on the actual surfaces, with contact time and in-use expiry established, plus rotation including sporicidal agents", ok: true, why: "Annex 1 §9.7.2-9.7.4." },
-              { t: "Coupon testing is acceptable", ok: false, why: "Surfaces must be qualified in use." },
-              { t: "Rotation is discretionary", ok: false, why: "Rotation is expected." }],
-          closes: ["F-064", "F-065"] },
-        { q: "A rapid microbiological method has been in use for two years with no validation against the compendial method. Correct finding:",
-          o: [{ t: "The rapid method must be validated and shown to be equivalent to the compendial method", ok: true, why: "Annex 1 §9.8." },
-              { t: "Acceptable if the supplier is qualified", ok: false, why: "The site must demonstrate equivalence in use." },
-              { t: "Rapid methods are exempt", ok: false, why: "Validation and comparison are required." }],
-          closes: ["F-066"] }
-      ]
-    },
-    { id: "m9s5", station: "st_sterility", label: "Sterility testing and batch release", type: "quiz",
-      questions: [
-        { q: "Sterility samples are taken from the start of the filling run only. Annex 1 §10.1 requires:",
-          o: [{ t: "Samples representative of the worst case, including the end of the filling run", ok: true, why: "Annex 1 §10.1." },
-              { t: "Start of run is sufficient", ok: false, why: "End-of-run samples are essential." },
-              { t: "Sampling frequency is at the discretion of the QC manager", ok: false, why: "Annex 1 defines the requirement." }],
-          closes: ["F-067"] },
-        { q: "Sterility testing is performed in a Grade C background with a Grade A laminar flow hood, and one positive result was invalidated without justification. Annex 1 §10.2:",
-          o: [{ t: "Testing must be in a Grade A isolator or equivalent, and positive results may only be invalidated with clear justification", ok: true, why: "Annex 1 §10.2." },
-              { t: "A laminar flow hood is equivalent to an isolator", ok: false, why: "Annex 1 requires an isolator or equivalent." },
-              { t: "Positive results may be invalidated at QA discretion", ok: false, why: "Clear justification is required." }],
-          closes: ["F-068"] },
-        { q: "Batch release is based on a negative sterility test alone, with EM and APS data not considered. Annex 1 §10.4:",
-          o: [{ t: "Batch release must consider all relevant evidence including EM and APS data", ok: true, why: "Annex 1 §10.4." },
-              { t: "The sterility test is the release criterion", ok: false, why: "Annex 1 explicitly requires other evidence to be considered." },
-              { t: "Only for parametric release", ok: false, why: "It applies to all release decisions." }],
-          closes: ["F-070"] },
-        { q: "The endotoxin method has never been validated for interference or hold time. Annex 1 §10.3 requires:",
-          o: [{ t: "Validated methods including interference, hold time and recovery", ok: true, why: "Annex 1 §10.3." },
-              { t: "Validation is only needed for a new method", ok: false, why: "Method suitability must be demonstrated." },
-              { t: "Interference testing is optional", ok: false, why: "It is a core validation element." }],
-          closes: ["F-069"] }
-      ]
-    },
-    { id: "m9s6", station: "st_visual", label: "Visual inspection booth", type: "quiz",
-      questions: [
-        { q: "Visual inspection is performed by operators who have never been qualified, with no defect library. Annex 1 §10.5 requires:",
-          o: [{ t: "Qualified operators and a qualified defect library, with re-qualification at defined intervals", ok: true, why: "Annex 1 §10.5." },
-              { t: "Experience alone is sufficient", ok: false, why: "Formal qualification is required." },
-              { t: "A defect library is optional", ok: false, why: "The library is required to classify defects." }],
-          closes: ["F-072"] }
+        { q: "Sterility test samples are pulled exclusively from the middle of the filling run, and QA certifies a batch for release despite a Grade B glove-print excursion (12 CFU) solely because the 14-day sterility test passed. Under Annex 1 §10.5–10.6 and §10.10, what is the ruling?",
+          o: [
+            { t: "Critical finding: sterility samples must include beginning, end, and post-intervention worst-case containers (§10.6), and batch certification cannot rely on a negative sterility test while disregarding adverse EM/APS data (§10.5, §10.10)", ok: true, why: "Annex 1 §10.5 states sterility testing cannot assure sterility when procedural/environmental controls fail; §10.6 requires start, end, and post-intervention samples; §10.10 requires EM review for batch certification." },
+            { t: "Compliant: a validated compendial sterility test is the definitive release criterion once the batch finishes filling", ok: false, why: "Due to statistical limitations of sterility sampling, Annex 1 §2.7 and §10.5 forbid relying solely on finished-product sterility testing." },
+            { t: "Major finding on sampling only: a 12 CFU glove print in Grade B does not affect batch release if Grade A air samples were 0 CFU", ok: false, why: "Grade B action limit is 5 CFU/glove (Table 6); exceeding it requires root-cause investigation and batch impact assessment prior to release (§9.13, §10.10)." },
+            { t: "Compliant if the sterility test was conducted inside a Grade A laminar flow hood in a Grade C background room", ok: false, why: "Sterility testing must be performed under aseptic conditions equivalent to Grade A with a Grade B background or in an isolator." }
+          ],
+          closes: ["F-021"] }
       ]
     }
   ]
 },
 {
   id: "m10", title: "Data integrity, CAPA and close-out", anchor: "qc",
-  desc: "Cross-cutting. Audit electronic records, change control, CAPA effectiveness, supplier qualification and the APQR before you sign the report.",
+  desc: "Annex 1 §2.6, §5.2, §8.50, §8.54, and §10.4. Audit electronic records, parametric release controls, and change management.",
   steps: [
-    { id: "m10s1", station: "st_di", label: "eLIMS data integrity terminal", type: "quiz",
+    { id: "m10s1", station: "st_di", label: "Audit eLIMS data integrity, parametric release & change control", type: "quiz",
       questions: [
-        { q: "The terminal shows a shared QA_SHARED login, audit trail OFF, backdating enabled and a 02:11 AM edit to an EM record. Annex 1 §9.4 and §10:",
-          o: [{ t: "This is a data integrity failure: unique attributable accounts, audit trails, and no backdating - raise a Critical finding", ok: true, why: "Annex 1 §9.4 and the overarching data integrity requirements." },
-              { t: "Acceptable because the record was corrected with a reason", ok: false, why: "Shared logins, no audit trail and backdating are not acceptable." },
-              { t: "Only an IT ticket", ok: false, why: "This is a GMP data integrity finding affecting EM records." }],
-          closes: ["F-073"] },
-        { q: "A backdated EM record was flagged as 'human error'. Annex 1 §3.4 requires:",
-          o: [{ t: "A structured, systemic root cause investigation with proportionate CAPA and effectiveness checks", ok: true, why: "Annex 1 §3.4 - investigations must be documented and proportionate to the risk." },
-              { t: "Retraining and a signature", ok: false, why: "Retraining alone does not address system causes." },
-              { t: "Closure with a justification", ok: false, why: "The investigation must be thorough." }],
-          closes: ["F-075"] }
-      ]
-    },
-    { id: "m10s2", station: "st_visual", label: "Batch release decision - parametric release", type: "quiz",
-      questions: [
-        { q: "The site proposes to release two batches by parametric release using the last three validated autoclave cycles. Annex 1 §10.4 requires:",
-          o: [{ t: "Parametric release only with a validated sterilisation process and strong supporting data, and with appropriate approval", ok: true, why: "Annex 1 §10.4." },
-              { t: "Three consecutive cycles are sufficient", ok: false, why: "The sterilisation process must be validated and the data must be strong." },
-              { t: "Parametric release is not permitted under Annex 1", ok: false, why: "It is permitted under strict conditions." }],
-          closes: ["F-071"] }
-      ]
-    },
-    { id: "m10s3", station: "st_store", label: "Component store - supplier qualification and APQR", type: "quiz",
-      questions: [
-        { q: "Stoppers, filters and gloves are bought from suppliers with no qualification audit and no sterile-component specification. Annex 1 §2.1.11 and §5.5:",
-          o: [{ t: "Critical suppliers of sterile components must be qualified and audited, with the CCS extending to them", ok: true, why: "Annex 1 §2.1.11 and §5.5." },
-              { t: "A supplier certificate is enough", ok: false, why: "Audits and qualification are expected." },
-              { t: "Only the filter supplier matters", ok: false, why: "All sterile component suppliers matter." }],
-          closes: ["F-076"] },
-        { q: "The annual product quality review covers yield and complaints but no sterility assurance trending. Annex 1 §2.1.9 and §10.6 require:",
-          o: [{ t: "The APQR to include sterility assurance trending and adverse trends", ok: true, why: "Annex 1 §2.1.9 and §10.6." },
-              { t: "Not required if EM is trending monthly", ok: false, why: "The APQR must specifically include sterility assurance trending." },
-              { t: "Optional for non-critical products", ok: false, why: "It applies to sterile products." }],
-          closes: ["F-077"] }
-      ]
-    },
-    { id: "m10s4", station: "st_di", label: "Change control and escalation review", type: "quiz",
-      questions: [
-        { q: "A change to the filling line layout was approved without assessing the impact on sterility assurance or validation status. Annex 1 §2.1.15 and §3.6:",
-          o: [{ t: "Change control must assess and document the impact on sterility assurance, validation status and the CCS", ok: true, why: "Annex 1 §2.1.15 and §3.6." },
-              { t: "Only quality impact needs assessment", ok: false, why: "Sterility assurance impact is explicitly required." },
-              { t: "Routine layout changes are exempt", ok: false, why: "Any change with potential impact must be assessed." }],
-          closes: ["F-074"] }
+        { q: "The eLIMS terminal has its audit trail disabled with shared logins, the site applies parametric release to moist-heat batches without pre-sterilisation bioburden testing, and a filling-line layout change bypassed sterility impact review. Under Annex 1 §2.6, §5.2, §8.54, and §10.4, what is the audit conclusion?",
+          o: [
+            { t: "Critical findings: electronic systems require attributable audit trails (§5.2/PQS), parametric release requires per-batch pre-sterilisation bioburden testing of worst-case locations (§10.4), and changes must be assessed for CCS/sterility impact (§2.6)", ok: true, why: "Annex 1 §10.4 requires per-batch pre-sterilisation bioburden testing of worst-case units for parametric release; §2.6 requires assessing changes for CCS impact before and after implementation." },
+            { t: "Compliant for parametric release if physical F0 ≥ 15 min is achieved on validated load patterns", ok: false, why: "Annex 1 §10.4 explicitly requires a supporting pre-sterilisation bioburden assay on every batch authorised for parametric release." },
+            { t: "Major finding on eLIMS only: layout changes within an existing Grade B room do not require CCS review if particle counts remain unchanged", ok: false, why: "Annex 1 §2.6 and §4.32 require change management evaluation of airflow, CCS impact, and requalification." },
+            { t: "Acceptable if the QA supervisor countersigns printed eLIMS PDFs at the end of each week", ok: false, why: "Manual sign-off of static printouts does not remediate disabled audit trails or shared credentials." }
+          ],
+          closes: ["F-022", "F-023", "F-024"] }
       ]
     }
   ]
 }
 ];
 
+export const MISSION_BY_ID = {};
+MISSIONS.forEach(function (m) { MISSION_BY_ID[m.id] = m; });
 export const MISSION_BY_ID = {};
 MISSIONS.forEach(function (m) { MISSION_BY_ID[m.id] = m; });
