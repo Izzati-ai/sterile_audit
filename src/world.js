@@ -8,17 +8,17 @@ export const WALL_H = 3.2;
 
 // --- rooms ------------------------------------------------------
 export const ROOMS = [
-  { id: "warehouse",  name: "Materials Warehouse",       grade: "D", pa: 5,   ref: "unclassified", h: 3.4, x0: 0,  z0: -12, x1: 16, z1: 0 },
-  { id: "garage",     name: "Gowning & Entry",           grade: "D", pa: 15,  ref: "warehouse",    h: 3.2, x0: 0,  z0: 0,   x1: 14, z1: 11 },
-  { id: "alc_dc",     name: "Airlock D to C",            grade: "D", pa: 12,  ref: "garage",       h: 3.0, x0: 14, z0: 4,   x1: 21, z1: 9,  airlock: true },
-  { id: "corridor",   name: "Grade C Corridor",          grade: "C", pa: 10,  ref: "unclassified", h: 3.2, x0: 21, z0: 4,   x1: 60, z1: 9 },
-  { id: "alc_cb",     name: "Airlock C to B",            grade: "B", pa: 12,  ref: "corridor",     h: 3.0, x0: 60, z0: 4,   x1: 67, z1: 9,  airlock: true },
-  { id: "prod_b",     name: "Grade B Aseptic Production",grade: "B", pa: 20,  ref: "corridor",     h: 3.2, x0: 67, z0: 4,   x1: 97, z1: 20 },
-  { id: "grade_a",    name: "Grade A Aseptic Suite",     grade: "A", pa: 30,  ref: "prod_b",       h: 2.9, x0: 73, z0: 12,  x1: 93, z1: 19 },
-  { id: "qc",         name: "QC Laboratory",             grade: "C", pa: 10,  ref: "unclassified", h: 3.0, x0: 21, z0: -12, x1: 39, z1: 4 },
-  { id: "micro_an",   name: "Micro Anteroom",            grade: "D", pa: -5,  ref: "corridor",     h: 2.9, x0: 43, z0: -12, x1: 49, z1: 4 },
-  { id: "micro_lab",  name: "Microbiology Laboratory",   grade: "B", pa: 5,   ref: "micro_an",     h: 2.9, x0: 49, z0: -12, x1: 56, z1: 4 },
-  { id: "utility",    name: "Utility Plant (HVAC/WFI)",  grade: "U", pa: -5,  ref: "corridor",     h: 3.4, x0: 57, z0: -12, x1: 79, z1: 4 }
+  { id: "warehouse",  name: "Materials Warehouse",        grade: "D", pa: 5,   ref: "unclassified", h: 3.4, x0: 0,  z0: -12, x1: 16, z1: 0 },
+  { id: "garage",     name: "Gowning & Entry",            grade: "D", pa: 15,  ref: "warehouse",    h: 3.2, x0: 0,  z0: 0,   x1: 14, z1: 11 },
+  { id: "alc_dc",     name: "Airlock D to C",             grade: "D", pa: 12,  ref: "garage",       h: 3.0, x0: 14, z0: 4,   x1: 21, z1: 9,  airlock: true },
+  { id: "corridor",   name: "Grade C Corridor",           grade: "C", pa: 10,  ref: "unclassified", h: 3.2, x0: 21, z0: 4,   x1: 60, z1: 9 },
+  { id: "alc_cb",     name: "Airlock C to B",             grade: "B", pa: 12,  ref: "corridor",     h: 3.0, x0: 60, z0: 4,   x1: 67, z1: 9,  airlock: true },
+  { id: "prod_b",     name: "Grade B Aseptic Production", grade: "B", pa: 20,  ref: "corridor",     h: 3.2, x0: 67, z0: 4,   x1: 97, z1: 20 },
+  { id: "grade_a",    name: "Grade A Aseptic Suite",      grade: "A", pa: 30,  ref: "prod_b",       h: 2.9, x0: 73, z0: 12,  x1: 93, z1: 19 },
+  { id: "qc",         name: "QC Laboratory",              grade: "C", pa: 10,  ref: "unclassified", h: 3.0, x0: 21, z0: -12, x1: 39, z1: 4 },
+  { id: "micro_an",   name: "Micro Anteroom",             grade: "D", pa: -5,  ref: "corridor",     h: 2.9, x0: 43, z0: -12, x1: 49, z1: 4 },
+  { id: "micro_lab",  name: "Microbiology Laboratory",    grade: "B", pa: 5,   ref: "micro_an",     h: 2.9, x0: 49, z0: -12, x1: 56, z1: 4 },
+  { id: "utility",    name: "Utility Plant (HVAC/WFI)",   grade: "U", pa: -5,  ref: "corridor",     h: 3.4, x0: 57, z0: -12, x1: 79, z1: 4 }
 ];
 
 export const ROOM_BY_ID = {};
@@ -39,38 +39,11 @@ export const DOORS = [
 
 function overlaps(a0, a1, b0, b1) { return Math.max(a0, b0) < Math.min(a1, b1); }
 
-// Seamless poured-epoxy cleanroom texture (no tile grout lines per Annex 1 §4.5)
-function seamlessEpoxyTexture() {
-  const c = document.createElement("canvas");
-  c.width = 256; c.height = 256;
-  const ctx = c.getContext("2d");
-  ctx.fillStyle = "#eef3f8";
-  ctx.fillRect(0, 0, 256, 256);
-
-  // Subtle non-slip micro-speckle fleck typical of pharmaceutical poured epoxy
-  for (let i = 0; i < 420; i++) {
-    const x = Math.random() * 256;
-    const y = Math.random() * 256;
-    const r = Math.random() * 1.4 + 0.4;
-    ctx.fillStyle = i % 2 === 0 ? "rgba(255,255,255,0.45)" : "rgba(150,170,190,0.22)";
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = THREE.RepeatWrapping;
-  tex.wrapT = THREE.RepeatWrapping;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
 export function buildWorld(scene) {
   const g = new THREE.Group();
   scene.add(g);
 
   const wTex = wallTexture();
-  const epoxyTex = seamlessEpoxyTexture();
   const walls = [];
   const claimed = [];
   const openings = [];
@@ -143,22 +116,18 @@ export function buildWorld(scene) {
   walls.push({ x0: ga.x0, x1: ga.x1, z0: ga.z0 - 0.09, z1: ga.z0 + 0.09 });
   walls.push({ x0: ga.x0, x1: ga.x1, z0: ga.z1 - 0.09, z1: ga.z1 + 0.09 });
 
-  // Seamless monolithic cleanroom epoxy flooring (smooth, impervious, unbroken)
+  // Pure monolithic poured-epoxy cleanroom floor (zero tile lines, smooth & impervious)
   ROOMS.forEach(function (r) {
-    const ft = epoxyTex.clone();
-    ft.needsUpdate = true;
-    ft.repeat.set((r.x1 - r.x0) / 3, (r.z1 - r.z0) / 3);
     const floorColor =
-      r.grade === "A" ? 0xe5f0fa :
-      r.grade === "B" ? 0xd9eae3 :
-      r.grade === "C" ? 0xd5e2ec :
-      r.grade === "D" ? 0xe2ddd2 : 0xbcc5ce;
+      r.grade === "A" ? 0xdbe9f6 :
+      r.grade === "B" ? 0xcfe2da :
+      r.grade === "C" ? 0xcad8e4 :
+      r.grade === "D" ? 0xd8d3c8 : 0xb2bcc6;
 
     const m = new THREE.MeshStandardMaterial({
-      map: ft,
       color: floorColor,
-      roughness: r.grade === "U" ? 0.65 : 0.24, // glossy seamless epoxy in cleanrooms
-      metalness: r.grade === "U" ? 0.05 : 0.12
+      roughness: r.grade === "U" ? 0.62 : 0.22,
+      metalness: r.grade === "U" ? 0.05 : 0.14
     });
     const f = new THREE.Mesh(new THREE.PlaneGeometry(r.x1 - r.x0, r.z1 - r.z0), m);
     f.rotation.x = -Math.PI / 2;
